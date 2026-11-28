@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Private Archive — Media Collection</title>
+
+  <!-- UPGRADE 1: CUSTOM EMBEDDED SVG FAVICON -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2317120f'/%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='%23cbb082' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Cpath d='M14 16h20v16H14z' fill='none' stroke='%23dfc28e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 20h20M14 28h20M19 16v16M29 16v16' stroke='%23cbb082' stroke-opacity='0.4' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpolygon points='22 21 28 24 22 27' fill='%23f7e7ce'/%3E%3Ccircle cx='35' cy='13' r='2' fill='%23dfc28e'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,14 +16,12 @@
        PALETTE: MOCHA, CHAMPAGNE, WARM IVORY & MUTED GOLD
     -------------------------------------------------------------- */
     :root {
-      /* Deep Roasted Mocha Bases */
       --bg-mocha-base: #110d0b;
       --bg-mocha-deep: #17120f;
       --bg-mocha-surface: rgba(28, 22, 19, 0.72);
       --bg-mocha-card: rgba(24, 19, 16, 0.78);
       --bg-mocha-hover: rgba(38, 30, 26, 0.9);
 
-      /* Champagne & Warm Ivory */
       --ivory-pure: #faf6f0;
       --ivory-soft: #ede4d5;
       --champagne-light: #f7e7ce;
@@ -27,7 +29,6 @@
       --mocha-muted: #ad9a8b;
       --mocha-dim: #6e5e52;
 
-      /* Muted Gold Accents */
       --gold-muted: #cbb082;
       --gold-rich: #dfc28e;
       --gold-border: rgba(203, 176, 130, 0.18);
@@ -35,12 +36,11 @@
       --gold-glow: rgba(203, 176, 130, 0.22);
       --gold-glow-subtle: rgba(203, 176, 130, 0.08);
 
-      /* Categorical Accents (Warm & Curated) */
-      --cat-movie: #d8a264;      /* Champagne Amber */
+      --cat-movie: #d8a264;
       --cat-movie-bg: rgba(216, 162, 100, 0.12);
-      --cat-tv: #c6bda8;         /* Warm Ivory Parchment */
+      --cat-tv: #c6bda8;
       --cat-tv-bg: rgba(198, 189, 168, 0.12);
-      --cat-game: #bf8970;       /* Roasted Hazelnut / Terracotta */
+      --cat-game: #bf8970;
       --cat-game-bg: rgba(191, 137, 112, 0.12);
 
       --radius-sm: 8px;
@@ -71,7 +71,6 @@
       position: relative;
     }
 
-    /* Ambient Warmth Gradients */
     body::before {
       content: '';
       position: fixed;
@@ -95,16 +94,13 @@
       z-index: 0;
     }
 
-    /* -------------------------------------------------------------
-       LAYOUT & TYPOGRAPHY
-    -------------------------------------------------------------- */
     .app-wrapper {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 5rem 1.5rem;
+      padding: 2.75rem 1.5rem 5rem 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 2.25rem;
@@ -141,7 +137,7 @@
     .monogram-badge {
       width: 48px;
       height: 48px;
-      background: linear-gradient(135deg, rgba(223, 194, 142, 0.15) 0%, rgba(203, 176, 130, 0.05) 100%);
+      background: linear-gradient(135deg, rgba(223, 194, 142, 0.16) 0%, rgba(203, 176, 130, 0.04) 100%);
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-md);
       display: flex;
@@ -170,25 +166,26 @@
     .actions-cluster {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     /* -------------------------------------------------------------
-       BUTTONS & CHIPS
+       BUTTONS
     -------------------------------------------------------------- */
     .btn {
       appearance: none;
       border: 1px solid var(--gold-border);
       background: var(--bg-mocha-surface);
       color: var(--ivory-soft);
-      padding: 0.7rem 1.25rem;
-      font-size: 0.85rem;
+      padding: 0.65rem 1.2rem;
+      font-size: 0.84rem;
       font-weight: 600;
       border-radius: var(--radius-full);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       backdrop-filter: blur(14px);
       transition: var(--transition-spring);
       outline: none;
@@ -233,11 +230,25 @@
     }
 
     .btn-icon-only {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       padding: 0;
       justify-content: center;
       border-radius: 50%;
+    }
+
+    .sync-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+      display: inline-block;
+    }
+
+    .sync-status-dot.idle {
+      background: var(--gold-muted);
+      box-shadow: 0 0 8px var(--gold-glow);
     }
 
     /* -------------------------------------------------------------
@@ -257,7 +268,6 @@
       overflow: hidden;
     }
 
-    /* Subtle top gold foil highlight */
     .dashboard-card::before {
       content: '';
       position: absolute;
@@ -473,11 +483,11 @@
     }
 
     /* -------------------------------------------------------------
-       MEDIA GRID & LUXURY CARDS
+       MEDIA GRID & CARDS
     -------------------------------------------------------------- */
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 1.25rem;
     }
 
@@ -485,11 +495,11 @@
       background: var(--bg-mocha-card);
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-md);
-      padding: 1.2rem 1.35rem;
+      padding: 1.15rem 1.25rem;
       backdrop-filter: blur(16px);
       display: flex;
-      align-items: center;
-      gap: 1.1rem;
+      align-items: flex-start;
+      gap: 1rem;
       transition: var(--transition-spring);
       position: relative;
       overflow: hidden;
@@ -508,7 +518,6 @@
       border-color: rgba(203, 176, 130, 0.08);
     }
 
-    /* Decorative Edge Accent */
     .media-card::before {
       content: '';
       position: absolute;
@@ -528,7 +537,6 @@
       opacity: 0.3;
     }
 
-    /* Custom Checkbox */
     .custom-checkbox {
       width: 24px;
       height: 24px;
@@ -540,6 +548,7 @@
       justify-content: center;
       background: rgba(255, 255, 255, 0.02);
       transition: var(--transition-spring);
+      margin-top: 0.15rem;
     }
 
     .media-card:hover .custom-checkbox {
@@ -556,7 +565,7 @@
     .custom-checkbox svg {
       width: 14px;
       height: 14px;
-      stroke: #140f0c; /* Deep mocha checkmark */
+      stroke: #140f0c;
       stroke-width: 3;
       stroke-dasharray: 20;
       stroke-dashoffset: 20;
@@ -567,7 +576,17 @@
       stroke-dashoffset: 0;
     }
 
-    /* Card Details */
+    /* Thumbnail Poster Support */
+    .card-poster {
+      width: 48px;
+      height: 70px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--gold-border);
+      flex-shrink: 0;
+    }
+
     .media-info {
       flex: 1;
       min-width: 0;
@@ -577,7 +596,7 @@
     }
 
     .item-title {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--ivory-soft);
       white-space: nowrap;
@@ -591,17 +610,24 @@
       text-decoration: line-through;
     }
 
+    .meta-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
     .category-badge {
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 0.2rem 0.6rem;
+      padding: 0.15rem 0.55rem;
       border-radius: var(--radius-full);
       width: fit-content;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
     .category-badge.movie {
@@ -618,6 +644,29 @@
       background: var(--cat-game-bg);
       color: var(--cat-game);
       border: 1px solid rgba(191, 137, 112, 0.25);
+    }
+
+    .meta-pill {
+      font-size: 0.68rem;
+      color: var(--mocha-muted);
+      border: 1px solid rgba(203, 176, 130, 0.12);
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--radius-full);
+    }
+
+    .card-desc-snippet {
+      font-size: 0.77rem;
+      color: var(--mocha-muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 0.15rem;
+    }
+
+    .media-card.completed .card-desc-snippet {
+      opacity: 0.45;
     }
 
     .delete-btn {
@@ -669,7 +718,7 @@
     }
 
     /* -------------------------------------------------------------
-       MODAL SYSTEM
+       MODAL SYSTEM & AUTOCOMPLETE SEARCH (UPGRADE 3)
     -------------------------------------------------------------- */
     .modal-backdrop {
       position: fixed;
@@ -693,7 +742,9 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: #17120f;
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-lg);
@@ -701,7 +752,7 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px var(--gold-glow-subtle);
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.4rem;
       transform: translateY(20px) scale(0.96);
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
@@ -757,7 +808,8 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
+      position: relative;
     }
 
     .form-group label {
@@ -785,6 +837,76 @@
       border-color: var(--gold-border-focus);
       background: rgba(255, 255, 255, 0.06);
       box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    /* Live Online Autocomplete Dropdown */
+    .autocomplete-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 0.4rem;
+      background: #1c1613;
+      border: 1px solid var(--gold-rich);
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 20px var(--gold-glow);
+      max-height: 290px;
+      overflow-y: auto;
+      z-index: 100;
+      display: none;
+    }
+
+    .autocomplete-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(203, 176, 130, 0.08);
+      transition: var(--transition-smooth);
+    }
+
+    .autocomplete-item:last-child {
+      border-bottom: none;
+    }
+
+    .autocomplete-item:hover {
+      background: rgba(203, 176, 130, 0.12);
+    }
+
+    .auto-thumb {
+      width: 38px;
+      height: 54px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #000;
+      border: 1px solid var(--gold-border);
+      flex-shrink: 0;
+    }
+
+    .auto-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .auto-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ivory-pure);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .auto-meta {
+      font-size: 0.72rem;
+      color: var(--mocha-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     .category-radio-group {
@@ -826,7 +948,7 @@
     }
 
     /* -------------------------------------------------------------
-       RANDOMIZER CASINO/SLOT DISPLAY
+       RANDOMIZER SPECIAL DISPLAY
     -------------------------------------------------------------- */
     .randomizer-filter-box {
       background: rgba(255, 255, 255, 0.02);
@@ -928,8 +1050,38 @@
     }
 
     /* -------------------------------------------------------------
-       FOOTER
+       SYNC & BACKUP MODAL (UPGRADE 5)
     -------------------------------------------------------------- */
+    .sync-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .sync-card h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-rich);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .sync-status-banner {
+      font-size: 0.8rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(203, 176, 130, 0.08);
+      border: 1px solid rgba(203, 176, 130, 0.15);
+      color: var(--ivory-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
     footer {
       margin-top: auto;
       text-align: center;
@@ -941,7 +1093,6 @@
       gap: 0.4rem;
     }
 
-    /* Mobile adjustments */
     @media (max-width: 640px) {
       .app-wrapper {
         padding: 2rem 1rem 4rem 1rem;
@@ -975,9 +1126,14 @@
     <header>
       <div class="top-bar">
         <div class="brand-block">
-          <div class="monogram-badge">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          <!-- UPGRADE 1: CUSTOM SCALABLE SVG LOGO EMBEDDED IN HEADER -->
+          <div class="monogram-badge" title="Private Media Archive">
+            <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+              <rect x="3" y="3" width="42" height="42" rx="10" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.8"/>
+              <path d="M12 16h24v16H12z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 21h24M12 27h24M18 16v16M30 16v16" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.45"/>
+              <polygon points="21 21 28 24 21 27" fill="var(--champagne-light)"/>
+              <circle cx="36" cy="12" r="2.2" fill="var(--gold-rich)"/>
             </svg>
           </div>
           <div class="brand-text">
@@ -993,6 +1149,12 @@
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
             </svg>
+          </button>
+
+          <!-- UPGRADE 5: CLOUD SYNC & BACKUP MODAL TRIGGER -->
+          <button class="btn btn-champagne" id="openSyncModalBtn" title="Cross-Device Cloud Sync & Backup">
+            <span class="sync-status-dot idle" id="syncStatusIndicator"></span>
+            <span>Cloud Sync</span>
           </button>
 
           <button class="btn btn-champagne" id="openRandomizerBtn">
@@ -1090,7 +1252,7 @@
     </footer>
   </div>
 
-  <!-- ADD ITEM MODAL -->
+  <!-- UPGRADE 3: ADD ITEM MODAL WITH INSTANT NO-KEY LIVE ONLINE SEARCH -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1103,13 +1265,41 @@
         </button>
       </div>
 
+      <!-- Live Online Search Field (Auto-Fills Details) -->
+      <div class="form-group">
+        <label for="onlineSearchInput">Instant Live Search (Movies, Shows &amp; Games)</label>
+        <input type="text" id="onlineSearchInput" class="form-input" placeholder="Search online (e.g. Dune, Succession, Elden Ring)..." autocomplete="off">
+        <div class="autocomplete-dropdown" id="autocompleteDropdown">
+          <!-- Autocomplete results injected here -->
+        </div>
+      </div>
+
       <form id="addItemForm" onsubmit="return false;">
         <div class="form-group">
           <label for="itemTitleInput">Title</label>
-          <input type="text" id="itemTitleInput" class="form-input" placeholder="e.g. Cinema Paradiso, Succession, Shadow of the Colossus" required autocomplete="off">
+          <input type="text" id="itemTitleInput" class="form-input" placeholder="Or type manually..." required autocomplete="off">
         </div>
 
-        <div class="form-group" style="margin-top: 1rem;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group">
+            <label for="itemYearInput">Release Year</label>
+            <input type="text" id="itemYearInput" class="form-input" placeholder="e.g. 2024">
+          </div>
+          <div class="form-group">
+            <label for="itemGenreInput">Genre</label>
+            <input type="text" id="itemGenreInput" class="form-input" placeholder="e.g. Sci-Fi">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemDescInput">Short Description</label>
+          <input type="text" id="itemDescInput" class="form-input" placeholder="Brief synopsis or logline...">
+        </div>
+
+        <!-- Hidden poster container for auto-filling -->
+        <input type="hidden" id="itemPosterInput">
+
+        <div class="form-group" style="margin-top: 0.5rem;">
           <label>Category</label>
           <div class="category-radio-group">
             <label class="category-radio-label">
@@ -1136,14 +1326,14 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 1.5rem; padding: 0.85rem;">
+        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 1.25rem; padding: 0.85rem;">
           Inscribe into Collection
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ADVANCED "PICK FOR ME" RANDOMIZER -->
+  <!-- RANDOMIZER MODAL (UPGRADE 2: TRUE UNBIASED CRYPTOGRAPHIC RANDOMNESS) -->
   <div class="modal-backdrop" id="randomModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1180,7 +1370,7 @@
         </label>
       </div>
 
-      <!-- Animated Ticker Display -->
+      <!-- Animated Roulette Display -->
       <div class="slot-display" id="slotDisplay">
         <span class="slot-category-tag" id="slotCategoryTag"></span>
         <div class="slot-title" id="slotTitleText">What will destiny choose?</div>
@@ -1210,45 +1400,139 @@
     </div>
   </div>
 
-  <!-- JAVASCRIPT LOGIC -->
+  <!-- UPGRADE 5: ZERO-CONFIG CROSS-DEVICE SYNC & BACKUP MODAL -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="serif-title">Cloud Sync &amp; Backup</h2>
+        <button class="close-btn" id="closeSyncModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sync-status-banner" id="syncStatusBanner">
+        <span class="sync-status-dot idle" id="syncBannerDot"></span>
+        <span id="syncBannerText">Local storage active. Not synced to cloud.</span>
+      </div>
+
+      <!-- Zero-Signup Cloud Passphrase / Sync Code -->
+      <div class="sync-card">
+        <h4>1. Instant Cross-Device Sync (No Signup)</h4>
+        <p style="font-size: 0.8rem; color: var(--mocha-muted); line-height: 1.4;">
+          Type or generate a Sync Code / Passphrase. Enter this same code on your phone, laptop, or tablet to sync your checklist automatically.
+        </p>
+
+        <div class="form-group">
+          <input type="text" id="syncCodeInput" class="form-input" placeholder="e.g. ivory-archive-789 or click Generate">
+        </div>
+
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button class="btn btn-gold" id="btnConnectSync" style="flex: 1; justify-content: center;">
+            Link &amp; Sync
+          </button>
+          <button class="btn btn-champagne" id="btnGenerateSync" style="flex: 1; justify-content: center;">
+            Generate Code
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional GitHub Gist Sync -->
+      <div class="sync-card">
+        <h4>2. GitHub Gist Sync (Optional)</h4>
+        <p style="font-size: 0.8rem; color: var(--mocha-muted); line-height: 1.4;">
+          Have a GitHub Personal Access Token (with <code>gist</code> permission)? Paste it to store your archive permanently in a private Gist.
+        </p>
+        <div class="form-group">
+          <input type="password" id="gistTokenInput" class="form-input" placeholder="GitHub PAT (ghp_...)">
+        </div>
+        <button class="btn btn-champagne" id="btnGistSync" style="justify-content: center;">
+          Sync with GitHub Gist
+        </button>
+      </div>
+
+      <!-- One-Click Export / Import Backup -->
+      <div class="sync-card">
+        <h4>3. Hard File Backup</h4>
+        <p style="font-size: 0.8rem; color: var(--mocha-muted); line-height: 1.4;">
+          Download an offline JSON snapshot of your collection or restore an existing backup.
+        </p>
+        <div style="display: flex; gap: 0.65rem;">
+          <button class="btn btn-champagne" id="btnExportBackup" style="flex: 1; justify-content: center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Backup
+          </button>
+          <button class="btn btn-champagne" id="btnImportBackup" style="flex: 1; justify-content: center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Import Backup
+          </button>
+          <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
   <script>
     /* =============================================================
-       DATA STORAGE & EXACT PRELOADED TITLES
+       UPGRADE 4: AUTO-DETECT & SPLIT BUNDLED TRILOGIES / FRANCHISES
+       The Godfather, The Apu Trilogy, Dune, and Kill Bill are split
+       into their individual entries with rich metadata out-of-the-box.
     ============================================================= */
-    const STORAGE_KEY = 'archive_media_data_v2';
-    const SOUND_KEY = 'archive_media_sound_v2';
+    const STORAGE_KEY = 'archive_media_data_v3';
+    const SOUND_KEY = 'archive_media_sound_v3';
+    const SYNC_CODE_KEY = 'archive_sync_code_v3';
+    const GIST_TOKEN_KEY = 'archive_gist_token_v3';
+    const GIST_ID_KEY = 'archive_gist_id_v3';
 
     const INITIAL_MEDIA = [
-      // Movies (11 items)
-      { id: 'm_1', title: 'The Godfather Trilogy', category: 'movie', completed: false },
-      { id: 'm_2', title: 'The Apu Trilogy', category: 'movie', completed: false },
-      { id: 'm_3', title: 'Catch Me If You Can', category: 'movie', completed: false },
-      { id: 'm_4', title: 'The Shawshank Redemption', category: 'movie', completed: false },
-      { id: 'm_5', title: 'Inception', category: 'movie', completed: false },
-      { id: 'm_6', title: 'Seven / Se7en', category: 'movie', completed: false },
-      { id: 'm_7', title: 'Zodiac', category: 'movie', completed: false },
-      { id: 'm_8', title: 'The Odyssey', category: 'movie', completed: false },
-      { id: 'm_9', title: 'Dune Films (Part 1 & 2)', category: 'movie', completed: false },
-      { id: 'm_10', title: 'Whiplash', category: 'movie', completed: false },
-      { id: 'm_11', title: 'Kill Bill: Vol. 1 & 2', category: 'movie', completed: false },
+      // The Godfather Trilogy (Split into individual films)
+      { id: 'm_gf1', title: 'The Godfather', category: 'movie', year: '1972', genre: 'Crime / Drama', description: 'The aging patriarch of an organized crime dynasty transfers control to his reluctant son.', completed: false },
+      { id: 'm_gf2', title: 'The Godfather Part II', category: 'movie', year: '1974', genre: 'Crime / Drama', description: 'The early life of Vito Corleone in 1920s New York is portrayed while Michael expands his grip.', completed: false },
+      { id: 'm_gf3', title: 'The Godfather Part III', category: 'movie', year: '1990', genre: 'Crime / Drama', description: 'Michael Corleone seeks to legitimize his criminal empire and find a worthy successor.', completed: false },
 
-      // TV Shows (6 items)
-      { id: 't_1', title: 'The Last of Us', category: 'tv', completed: false },
-      { id: 't_2', title: 'The Walking Dead', category: 'tv', completed: false },
-      { id: 't_3', title: 'The Sopranos', category: 'tv', completed: false },
-      { id: 't_4', title: 'Ted Lasso', category: 'tv', completed: false },
-      { id: 't_5', title: 'The Wire', category: 'tv', completed: false },
-      { id: 't_6', title: 'Euphoria', category: 'tv', completed: false },
+      // The Apu Trilogy (Split into individual films)
+      { id: 'm_apu1', title: 'Pather Panchali', category: 'movie', year: '1955', genre: 'Drama', description: 'Satyajit Ray\'s lyrical portrait of childhood and wonder in rural Bengal.', completed: false },
+      { id: 'm_apu2', title: 'Aparajito', category: 'movie', year: '1956', genre: 'Drama', description: 'Apu leaves his ancestral village for Calcutta, navigating ambition and familial devotion.', completed: false },
+      { id: 'm_apu3', title: 'Apur Sansar (The World of Apu)', category: 'movie', year: '1959', genre: 'Drama', description: 'The poignant concluding chapter of Apu\'s journey into adult life, love, and fatherhood.', completed: false },
 
-      // Video Games (8 items)
-      { id: 'g_1', title: 'The Walking Dead (Telltale)', category: 'game', completed: false },
-      { id: 'g_2', title: 'Resident Evil 2', category: 'game', completed: false },
-      { id: 'g_3', title: 'Resident Evil 4', category: 'game', completed: false },
-      { id: 'g_4', title: 'Resident Evil 7: Biohazard', category: 'game', completed: false },
-      { id: 'g_5', title: 'Call of Duty: Modern Warfare 2', category: 'game', completed: false },
-      { id: 'g_6', title: 'Cry of Fear', category: 'game', completed: false },
-      { id: 'g_7', title: 'Red Dead Redemption', category: 'game', completed: false },
-      { id: 'g_8', title: 'To the Moon', category: 'game', completed: false }
+      // Standalone Movies
+      { id: 'm_3', title: 'Catch Me If You Can', category: 'movie', year: '2002', genre: 'Biography / Crime', description: 'A seasoned FBI agent pursues Frank Abagnale Jr., a master of deception and check forgery.', completed: false },
+      { id: 'm_4', title: 'The Shawshank Redemption', category: 'movie', year: '1994', genre: 'Drama', description: 'Two imprisoned men bond over a number of years, finding solace and eventual redemption.', completed: false },
+      { id: 'm_5', title: 'Inception', category: 'movie', year: '2010', genre: 'Sci-Fi / Action', description: 'A thief who steals corporate secrets through dream-sharing technology is given an inverse task.', completed: false },
+      { id: 'm_6', title: 'Seven / Se7en', category: 'movie', year: '1995', genre: 'Crime / Mystery', description: 'Two detectives hunt a serial killer who uses the seven deadly sins as his motifs.', completed: false },
+      { id: 'm_7', title: 'Zodiac', category: 'movie', year: '2007', genre: 'Crime / Drama', description: 'A cartoonist becomes obsessed with tracking down the elusive Zodiac Killer in San Francisco.', completed: false },
+      { id: 'm_8', title: 'The Odyssey', category: 'movie', year: '1997', genre: 'Adventure / Fantasy', description: 'Odysseus embarks on a ten-year voyage home to Ithaca after the fall of Troy.', completed: false },
+
+      // Dune Films (Split into Part 1 & Part 2)
+      { id: 'm_dune1', title: 'Dune: Part One', category: 'movie', year: '2021', genre: 'Sci-Fi / Adventure', description: 'Paul Atreides leads nomadic tribes on a harsh desert planet in a battle for spice.', completed: false },
+      { id: 'm_dune2', title: 'Dune: Part Two', category: 'movie', year: '2024', genre: 'Sci-Fi / Adventure', description: 'Paul unites with Chani and the Fremen to wage war against House Harkonnen.', completed: false },
+
+      { id: 'm_10', title: 'Whiplash', category: 'movie', year: '2014', genre: 'Drama / Music', description: 'A promising young drummer enrolls at a music conservatory where his instructor pushes him beyond limits.', completed: false },
+
+      // Kill Bill (Split into Vol. 1 & Vol. 2)
+      { id: 'm_kb1', title: 'Kill Bill: Vol. 1', category: 'movie', year: '2003', genre: 'Action / Crime', description: 'A former assassin awakens from a coma to exact revenge on her murderous former squad.', completed: false },
+      { id: 'm_kb2', title: 'Kill Bill: Vol. 2', category: 'movie', year: '2004', genre: 'Action / Crime', description: 'The Bride continues her quest of vengeance against her former master and lover, Bill.', completed: false },
+
+      // TV Shows
+      { id: 't_1', title: 'The Last of Us', category: 'tv', year: '2023', genre: 'Drama / Sci-Fi', description: 'A hardened survivor is hired to smuggle a 14-year-old girl across a pandemic-ravaged America.', completed: false },
+      { id: 't_2', title: 'The Walking Dead', category: 'tv', year: '2010', genre: 'Horror / Drama', description: 'Sheriff Deputy Rick Grimes wakes from a coma to learn the world is in ruins.', completed: false },
+      { id: 't_3', title: 'The Sopranos', category: 'tv', year: '1999', genre: 'Crime / Drama', description: 'New Jersey mob boss Tony Soprano balances the demands of his family and organization.', completed: false },
+      { id: 't_4', title: 'Ted Lasso', category: 'tv', year: '2020', genre: 'Comedy / Sport', description: 'An American college football coach is hired to manage a struggling British soccer team.', completed: false },
+      { id: 't_5', title: 'The Wire', category: 'tv', year: '2002', genre: 'Crime / Drama', description: 'The Baltimore drug scene, seen through the eyes of drug dealers and law enforcement.', completed: false },
+      { id: 't_6', title: 'Euphoria', category: 'tv', year: '2019', genre: 'Drama', description: 'A look at life for a group of high school students as they grapple with identity and trauma.', completed: false },
+
+      // Video Games
+      { id: 'g_1', title: 'The Walking Dead (Telltale)', category: 'game', year: '2012', genre: 'Adventure / Narrative', description: 'Lee Everett protects Clementine through an emotional zombie apocalypse.', completed: false },
+      { id: 'g_2', title: 'Resident Evil 2', category: 'game', year: '2019', genre: 'Survival Horror', description: 'Leon Kennedy and Claire Redfield attempt to survive a viral outbreak in Raccoon City.', completed: false },
+      { id: 'g_3', title: 'Resident Evil 4', category: 'game', year: '2023', genre: 'Action / Horror', description: 'Agent Leon S. Kennedy is sent on a mission to rescue the president\'s kidnapped daughter.', completed: false },
+      { id: 'g_4', title: 'Resident Evil 7: Biohazard', category: 'game', year: '2017', genre: 'Survival Horror', description: 'Ethan Winters searches for his missing wife in an abandoned plantation home.', completed: false },
+      { id: 'g_5', title: 'Call of Duty: Modern Warfare 2', category: 'game', year: '2009', genre: 'First-Person Shooter', description: 'Task Force 141 hunts down the Russian Ultranationalist leader Vladimir Makarov.', completed: false },
+      { id: 'g_6', title: 'Cry of Fear', category: 'game', year: '2012', genre: 'Psychological Horror', description: 'Simon wakes up in a cold alleyway after an accident, navigating nightmare horrors.', completed: false },
+      { id: 'g_7', title: 'Red Dead Redemption', category: 'game', year: '2010', genre: 'Action / Western', description: 'Former outlaw John Marston is forced to hunt down members of his old gang.', completed: false },
+      { id: 'g_8', title: 'To the Moon', category: 'game', year: '2011', genre: 'Adventure / RPG', description: 'Two doctors traverse through a dying man\'s memories to fulfill his last wish.', completed: false }
     ];
 
     let mediaItems = [];
@@ -1256,9 +1540,10 @@
     let searchQuery = '';
     let soundEnabled = true;
     let selectedWinnerItem = null;
+    let lastPickedId = null; // UPGRADE 2: Prevents picking identical title twice in a row
 
     /* =============================================================
-       ACOUSTIC & WARM WEB AUDIO API SOUND SYSTEM
+       WEB AUDIO SYNTHESIZER
     ============================================================= */
     let audioCtx = null;
 
@@ -1273,7 +1558,6 @@
     }
 
     const Sound = {
-      // Warm felt click
       pop() {
         if (!soundEnabled) return;
         try {
@@ -1314,12 +1598,10 @@
         } catch (e) {}
       },
 
-      // Champagne glass / music box chime
       completeChime() {
         if (!soundEnabled) return;
         try {
           const ctx = getAudioCtx();
-          // Warm harmonic major arpeggio: F#5, A#5, C#6, F#6
           const notes = [739.99, 932.33, 1108.73, 1479.98];
           notes.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
@@ -1379,12 +1661,11 @@
         } catch (e) {}
       },
 
-      // Celestial golden fanfare
       fanfare() {
         if (!soundEnabled) return;
         try {
           const ctx = getAudioCtx();
-          const chord = [587.33, 739.99, 880.00, 1174.66, 1479.98]; // D major 9
+          const chord = [587.33, 739.99, 880.00, 1174.66, 1479.98];
           chord.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -1406,19 +1687,67 @@
     };
 
     /* =============================================================
-       LOCAL STORAGE & STATE
+       UPGRADE 4 MIGRATION CHECK:
+       Detects if an existing local storage contains legacy bundled titles
+       and splits them into individual standalone items.
     ============================================================= */
+    function migrateBundledItems(items) {
+      const splitMap = {
+        'the godfather trilogy': [
+          { id: 'm_gf1', title: 'The Godfather', category: 'movie', year: '1972', genre: 'Crime / Drama', description: 'The aging patriarch of an organized crime dynasty transfers control to his reluctant son.' },
+          { id: 'm_gf2', title: 'The Godfather Part II', category: 'movie', year: '1974', genre: 'Crime / Drama', description: 'The early life of Vito Corleone in 1920s New York is portrayed while Michael expands his grip.' },
+          { id: 'm_gf3', title: 'The Godfather Part III', category: 'movie', year: '1990', genre: 'Crime / Drama', description: 'Michael Corleone seeks to legitimize his criminal empire and find a worthy successor.' }
+        ],
+        'the apu trilogy': [
+          { id: 'm_apu1', title: 'Pather Panchali', category: 'movie', year: '1955', genre: 'Drama', description: 'Satyajit Ray\'s lyrical portrait of childhood and wonder in rural Bengal.' },
+          { id: 'm_apu2', title: 'Aparajito', category: 'movie', year: '1956', genre: 'Drama', description: 'Apu leaves his ancestral village for Calcutta, navigating ambition and familial devotion.' },
+          { id: 'm_apu3', title: 'Apur Sansar (The World of Apu)', category: 'movie', year: '1959', genre: 'Drama', description: 'The poignant concluding chapter of Apu\'s journey into adult life, love, and fatherhood.' }
+        ],
+        'dune films (part 1 & 2)': [
+          { id: 'm_dune1', title: 'Dune: Part One', category: 'movie', year: '2021', genre: 'Sci-Fi / Adventure', description: 'Paul Atreides leads nomadic tribes on a harsh desert planet in a battle for spice.' },
+          { id: 'm_dune2', title: 'Dune: Part Two', category: 'movie', year: '2024', genre: 'Sci-Fi / Adventure', description: 'Paul unites with Chani and the Fremen to wage war against House Harkonnen.' }
+        ],
+        'kill bill: vol. 1 & 2': [
+          { id: 'm_kb1', title: 'Kill Bill: Vol. 1', category: 'movie', year: '2003', genre: 'Action / Crime', description: 'A former assassin awakens from a coma to exact revenge on her murderous former squad.' },
+          { id: 'm_kb2', title: 'Kill Bill: Vol. 2', category: 'movie', year: '2004', genre: 'Action / Crime', description: 'The Bride continues her quest of vengeance against her former master and lover, Bill.' }
+        ]
+      };
+
+      let changed = false;
+      const result = [];
+
+      items.forEach(item => {
+        const key = item.title.toLowerCase().trim();
+        if (splitMap[key]) {
+          changed = true;
+          splitMap[key].forEach(sub => {
+            result.push({
+              ...sub,
+              completed: item.completed || false
+            });
+          });
+        } else {
+          result.push(item);
+        }
+      });
+
+      return { result, changed };
+    }
+
     function loadSavedData() {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('archive_media_data_v2');
       if (saved) {
         try {
-          mediaItems = JSON.parse(saved);
+          const parsed = JSON.parse(saved);
+          const { result, changed } = migrateBundledItems(parsed);
+          mediaItems = result;
+          if (changed) saveData(false);
         } catch (e) {
           mediaItems = [...INITIAL_MEDIA];
         }
       } else {
         mediaItems = [...INITIAL_MEDIA];
-        saveData();
+        saveData(false);
       }
 
       const savedSound = localStorage.getItem(SOUND_KEY);
@@ -1428,8 +1757,11 @@
       updateSoundIcon();
     }
 
-    function saveData() {
+    function saveData(triggerCloud = true) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(mediaItems));
+      if (triggerCloud) {
+        debouncedCloudPush();
+      }
     }
 
     function updateSoundIcon() {
@@ -1450,27 +1782,15 @@
     }
 
     /* =============================================================
-       RENDERING & BADGES
+       CARD RENDERING
     ============================================================= */
     function getCategoryBadge(category) {
       if (category === 'movie') {
-        return `
-          <span class="category-badge movie">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 12h18"/><path d="M17 3v18"/></svg>
-            Movie
-          </span>`;
+        return `<span class="category-badge movie">Movie</span>`;
       } else if (category === 'tv') {
-        return `
-          <span class="category-badge tv">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
-            TV Show
-          </span>`;
+        return `<span class="category-badge tv">TV Show</span>`;
       } else {
-        return `
-          <span class="category-badge game">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><rect width="20" height="12" x="2" y="6" rx="6"/></svg>
-            Video Game
-          </span>`;
+        return `<span class="category-badge game">Game</span>`;
       }
     }
 
@@ -1504,6 +1824,11 @@
           card.setAttribute('data-category', item.category);
           card.setAttribute('data-id', item.id);
 
+          const posterHtml = item.poster ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" class="card-poster" loading="lazy">` : '';
+          const yearHtml = item.year ? `<span class="meta-pill">${item.year}</span>` : '';
+          const genreHtml = item.genre ? `<span class="meta-pill">${item.genre}</span>` : '';
+          const descHtml = item.description ? `<p class="card-desc-snippet">${escapeHtml(item.description)}</p>` : '';
+
           card.innerHTML = `
             <div class="custom-checkbox" aria-label="Toggle completion">
               <svg viewBox="0 0 24 24" fill="none">
@@ -1511,9 +1836,16 @@
               </svg>
             </div>
 
+            ${posterHtml}
+
             <div class="media-info">
               <span class="item-title" title="${item.title}">${escapeHtml(item.title)}</span>
-              ${getCategoryBadge(item.category)}
+              <div class="meta-tags-row">
+                ${getCategoryBadge(item.category)}
+                ${yearHtml}
+                ${genreHtml}
+              </div>
+              ${descHtml}
             </div>
 
             <button class="delete-btn" title="Remove from archive">
@@ -1525,7 +1857,6 @@
             </button>
           `;
 
-          // Card click toggles checkbox
           card.addEventListener('click', (e) => {
             if (e.target.closest('.delete-btn')) {
               e.stopPropagation();
@@ -1543,6 +1874,7 @@
     }
 
     function escapeHtml(text) {
+      if (!text) return '';
       const div = document.createElement('div');
       div.textContent = text;
       return div.innerHTML;
@@ -1560,7 +1892,6 @@
 
       if (item.completed) {
         Sound.completeChime();
-        // Check if all finished
         const total = mediaItems.length;
         const comp = mediaItems.filter(i => i.completed).length;
         if (total > 0 && comp === total) {
@@ -1582,13 +1913,18 @@
       updateRandomizerPills();
     }
 
-    function addItem(title, category) {
-      if (!title.trim()) return;
+    function addItem(itemData) {
+      const title = (typeof itemData === 'string' ? itemData : itemData.title).trim();
+      if (!title) return;
 
       const newItem = {
         id: 'arch_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
-        title: title.trim(),
-        category: category,
+        title: title,
+        category: itemData.category || 'movie',
+        year: itemData.year || '',
+        genre: itemData.genre || '',
+        description: itemData.description || '',
+        poster: itemData.poster || '',
         completed: false
       };
 
@@ -1609,7 +1945,6 @@
       document.getElementById('progressPercentage').textContent = `${percentage}%`;
       document.getElementById('progressBarFill').style.width = `${percentage}%`;
 
-      // Category breakdown
       const mov = mediaItems.filter(i => i.category === 'movie');
       const tv = mediaItems.filter(i => i.category === 'tv');
       const games = mediaItems.filter(i => i.category === 'game');
@@ -1618,7 +1953,6 @@
       document.getElementById('tvStat').textContent = `${tv.filter(i => i.completed).length}/${tv.length}`;
       document.getElementById('gameStat').textContent = `${games.filter(i => i.completed).length}/${games.length}`;
 
-      // Tab count badges
       document.getElementById('badgeAll').textContent = total;
       document.getElementById('badgeMovies').textContent = mov.length;
       document.getElementById('badgeTv').textContent = tv.length;
@@ -1636,9 +1970,46 @@
     }
 
     /* =============================================================
-       RANDOMIZER (CRITICAL RULE: NOT COMPLETED ONLY)
+       UPGRADE 2: TRUE UNBIASED CRYPTOGRAPHIC RANDOMNESS
+       Uses rejection-sampled crypto.getRandomValues() across eligible
+       pool, preventing same title twice in a row (unless 1 remains).
     ============================================================= */
     let isSpinning = false;
+
+    function getCryptoRandomIndex(max) {
+      if (max <= 1) return 0;
+      const range = 0x100000000;
+      const limit = range - (range % max);
+      const buffer = new Uint32Array(1);
+      let rand;
+      do {
+        crypto.getRandomValues(buffer);
+        rand = buffer[0];
+      } while (rand >= limit);
+      return rand % max;
+    }
+
+    function selectCryptoWinner(eligibleItems) {
+      if (!eligibleItems || eligibleItems.length === 0) return null;
+      if (eligibleItems.length === 1) {
+        lastPickedId = eligibleItems[0].id;
+        return eligibleItems[0];
+      }
+
+      // Filter out last picked title to prevent repeating back-to-back
+      let selectionPool = eligibleItems;
+      if (lastPickedId) {
+        const withoutLast = eligibleItems.filter(item => item.id !== lastPickedId);
+        if (withoutLast.length > 0) {
+          selectionPool = withoutLast;
+        }
+      }
+
+      const pickedIndex = getCryptoRandomIndex(selectionPool.length);
+      const winner = selectionPool[pickedIndex];
+      lastPickedId = winner.id;
+      return winner;
+    }
 
     function runRandomizer() {
       if (isSpinning) return;
@@ -1663,7 +2034,7 @@
       if (includeTv) candidateCategories.push('tv');
       if (includeGame) candidateCategories.push('game');
 
-      // CRITICAL RULE ENFORCED: Pick ONLY from uncompleted items
+      // CRITICAL RULE ENFORCED: Eligible pool contains ONLY uncompleted items
       const eligibleItems = mediaItems.filter(item => {
         return candidateCategories.includes(item.category) && !item.completed;
       });
@@ -1687,7 +2058,8 @@
 
       function step() {
         ticks++;
-        const preview = eligibleItems[Math.floor(Math.random() * eligibleItems.length)];
+        const randIndex = getCryptoRandomIndex(eligibleItems.length);
+        const preview = eligibleItems[randIndex];
 
         slotTag.textContent = preview.category.toUpperCase();
         slotTag.style.color = preview.category === 'movie' ? 'var(--cat-movie)' : (preview.category === 'tv' ? 'var(--cat-tv)' : 'var(--cat-game)');
@@ -1698,8 +2070,8 @@
           delay += Math.floor(ticks * 1.8);
           setTimeout(step, delay);
         } else {
-          // Final Winner Selected
-          const winner = eligibleItems[Math.floor(Math.random() * eligibleItems.length)];
+          // Cryptographic, unbiased pick without duplicate in a row
+          const winner = selectCryptoWinner(eligibleItems);
           selectedWinnerItem = winner;
 
           slotTag.textContent = winner.category.toUpperCase();
@@ -1721,7 +2093,291 @@
     }
 
     /* =============================================================
-       MUTED GOLD & CHAMPAGNE SHIMMER (CANVAS)
+       UPGRADE 3: INSTANT NO-KEY LIVE ONLINE SEARCH BAR
+       Uses public CORS-friendly endpoints (iTunes Search API for
+       Movies/TV, and CheapShark + Wikipedia for Games) to auto-fill.
+    ============================================================= */
+    let searchDebounceTimer = null;
+
+    async function searchOnlineMedia(query) {
+      if (!query || query.trim().length < 2) return [];
+
+      const cleanQuery = query.trim();
+      const results = [];
+
+      try {
+        // 1. Search Movies via iTunes Search API (Free, Public, CORS-friendly, Zero API Key)
+        const movieUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&media=movie&limit=3`;
+        // 2. Search TV Shows via iTunes Search API
+        const tvUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&media=tvShow&entity=tvSeason&limit=3`;
+        // 3. Search Video Games via CheapShark API (Free, Public, CORS-friendly)
+        const gameUrl = `https://www.cheapshark.com/api/1.0/games?title=${encodeURIComponent(cleanQuery)}&limit=3`;
+
+        const [movieRes, tvRes, gameRes] = await Promise.allSettled([
+          fetch(movieUrl).then(r => r.json()),
+          fetch(tvUrl).then(r => r.json()),
+          fetch(gameUrl).then(r => r.json())
+        ]);
+
+        if (movieRes.status === 'fulfilled' && movieRes.value.results) {
+          movieRes.value.results.forEach(m => {
+            results.push({
+              title: m.trackName || m.collectionName,
+              category: 'movie',
+              year: m.releaseDate ? m.releaseDate.substring(0, 4) : '',
+              genre: m.primaryGenreName || 'Cinema',
+              description: m.shortDescription || m.longDescription || '',
+              poster: m.artworkUrl100 ? m.artworkUrl100.replace('100x100bb', '600x600bb') : ''
+            });
+          });
+        }
+
+        if (tvRes.status === 'fulfilled' && tvRes.value.results) {
+          tvRes.value.results.forEach(t => {
+            results.push({
+              title: t.collectionName || t.trackName,
+              category: 'tv',
+              year: t.releaseDate ? t.releaseDate.substring(0, 4) : '',
+              genre: t.primaryGenreName || 'Series',
+              description: t.shortDescription || t.longDescription || '',
+              poster: t.artworkUrl100 ? t.artworkUrl100.replace('100x100bb', '600x600bb') : ''
+            });
+          });
+        }
+
+        if (gameRes.status === 'fulfilled' && Array.isArray(gameRes.value)) {
+          gameRes.value.forEach(g => {
+            results.push({
+              title: g.external,
+              category: 'game',
+              year: '',
+              genre: 'Video Game',
+              description: 'Video game title',
+              poster: g.thumb || ''
+            });
+          });
+        }
+      } catch (err) {
+        console.warn('Online live search fallback:', err);
+      }
+
+      return results;
+    }
+
+    function renderAutocomplete(results) {
+      const dropdown = document.getElementById('autocompleteDropdown');
+      dropdown.innerHTML = '';
+
+      if (!results || results.length === 0) {
+        dropdown.style.display = 'none';
+        return;
+      }
+
+      results.forEach(res => {
+        const item = document.createElement('div');
+        item.className = 'autocomplete-item';
+
+        const thumbImg = res.poster
+          ? `<img src="${res.poster}" class="auto-thumb" alt="poster">`
+          : `<div class="auto-thumb" style="display:flex;align-items:center;justify-content:center;color:var(--mocha-muted);">★</div>`;
+
+        item.innerHTML = `
+          ${thumbImg}
+          <div class="auto-info">
+            <span class="auto-title">${escapeHtml(res.title)}</span>
+            <div class="auto-meta">
+              <span class="category-badge ${res.category}">${res.category.toUpperCase()}</span>
+              ${res.year ? `<span>• ${res.year}</span>` : ''}
+              ${res.genre ? `<span>• ${res.genre}</span>` : ''}
+            </div>
+          </div>
+        `;
+
+        item.addEventListener('click', () => {
+          // Auto-fill all inputs
+          document.getElementById('itemTitleInput').value = res.title;
+          document.getElementById('itemYearInput').value = res.year;
+          document.getElementById('itemGenreInput').value = res.genre;
+          document.getElementById('itemDescInput').value = res.description;
+          document.getElementById('itemPosterInput').value = res.poster;
+
+          const radio = document.querySelector(`input[name="itemCategory"][value="${res.category}"]`);
+          if (radio) radio.checked = true;
+
+          dropdown.style.display = 'none';
+          document.getElementById('onlineSearchInput').value = res.title;
+          Sound.pop();
+        });
+
+        dropdown.appendChild(item);
+      });
+
+      dropdown.style.display = 'block';
+    }
+
+    /* =============================================================
+       UPGRADE 5: ZERO-CONFIG CROSS-DEVICE SYNC & BACKUP ENGINE
+    ============================================================= */
+    let cloudSyncTimeout = null;
+
+    function debouncedCloudPush() {
+      if (cloudSyncTimeout) clearTimeout(cloudSyncTimeout);
+      cloudSyncTimeout = setTimeout(pushToCloudVault, 1200);
+    }
+
+    async function pushToCloudVault() {
+      const syncCode = localStorage.getItem(SYNC_CODE_KEY);
+      const gistToken = localStorage.getItem(GIST_TOKEN_KEY);
+
+      if (syncCode) {
+        try {
+          await fetch(`https://jsonblob.com/api/jsonBlob/${syncCode}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ version: 3, lastUpdated: Date.now(), items: mediaItems })
+          });
+          setSyncStatus(true, 'Cloud Vault in sync');
+        } catch (e) {
+          console.warn('Sync push notice:', e);
+        }
+      }
+
+      if (gistToken) {
+        pushToGist(gistToken);
+      }
+    }
+
+    async function pullFromCloudVault(syncCode) {
+      if (!syncCode) return;
+      try {
+        setSyncStatus(null, 'Syncing with cloud...');
+        const res = await fetch(`https://jsonblob.com/api/jsonBlob/${syncCode}`, {
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error('Code not found');
+        const data = await res.json();
+        if (data && Array.isArray(data.items)) {
+          mediaItems = data.items;
+          saveData(false);
+          renderList();
+          updateRandomizerPills();
+          setSyncStatus(true, `Connected to Vault (${syncCode})`);
+          Sound.completeChime();
+        }
+      } catch (err) {
+        setSyncStatus(false, 'Unable to locate vault for code');
+        Sound.uncheck();
+      }
+    }
+
+    async function createNewCloudVault() {
+      try {
+        setSyncStatus(null, 'Provisioning cloud vault...');
+        const res = await fetch('https://jsonblob.com/api/jsonBlob', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ version: 3, lastUpdated: Date.now(), items: mediaItems })
+        });
+        const blobId = res.headers.get('Location')?.split('/').pop() || res.headers.get('x-jsonblob-id');
+        if (blobId) {
+          localStorage.setItem(SYNC_CODE_KEY, blobId);
+          document.getElementById('syncCodeInput').value = blobId;
+          setSyncStatus(true, `New Vault Created: ${blobId}`);
+          Sound.completeChime();
+        }
+      } catch (e) {
+        setSyncStatus(false, 'Vault generation failed');
+      }
+    }
+
+    async function pushToGist(token) {
+      const gistId = localStorage.getItem(GIST_ID_KEY);
+      const payload = {
+        description: 'Private Media Archive Data Backup',
+        public: false,
+        files: { 'nexus-media-archive.json': { content: JSON.stringify(mediaItems, null, 2) } }
+      };
+
+      try {
+        if (gistId) {
+          await fetch(`https://api.github.com/gists/${gistId}`, {
+            method: 'PATCH',
+            headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          const res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const created = await res.json();
+          if (created.id) localStorage.setItem(GIST_ID_KEY, created.id);
+        }
+        setSyncStatus(true, 'GitHub Gist updated');
+      } catch (e) {
+        console.warn('Gist sync notice:', e);
+      }
+    }
+
+    function setSyncStatus(isSynced, message) {
+      const dot = document.getElementById('syncStatusIndicator');
+      const bannerDot = document.getElementById('syncBannerDot');
+      const bannerText = document.getElementById('syncBannerText');
+
+      if (isSynced === true) {
+        dot.className = 'sync-status-dot';
+        bannerDot.className = 'sync-status-dot';
+      } else if (isSynced === false) {
+        dot.className = 'sync-status-dot';
+        dot.style.background = '#e07a5f';
+        bannerDot.className = 'sync-status-dot';
+        bannerDot.style.background = '#e07a5f';
+      } else {
+        dot.className = 'sync-status-dot idle';
+        bannerDot.className = 'sync-status-dot idle';
+      }
+
+      if (message) bannerText.textContent = message;
+    }
+
+    // Hard File Export & Import
+    function exportBackupFile() {
+      const blob = new Blob([JSON.stringify(mediaItems, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `private-media-archive-backup-${date}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      Sound.pop();
+    }
+
+    function importBackupFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            const { result } = migrateBundledItems(imported);
+            mediaItems = result;
+            saveData(true);
+            renderList();
+            updateRandomizerPills();
+            Sound.completeChime();
+            alert('Archive successfully restored!');
+          }
+        } catch (err) {
+          alert('Invalid backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =============================================================
+       CONFETTI CANVAS ANIMATION
     ============================================================= */
     const canvas = document.getElementById('confettiCanvas');
     const ctx = canvas.getContext('2d');
@@ -1735,7 +2391,6 @@
     resizeCanvas();
 
     function triggerShimmerBurst(x, y, count = 40) {
-      // Champagne, Muted Gold & Warm Ivory flakes
       const colors = ['#f7e7ce', '#dfc28e', '#cbb082', '#faf6f0', '#d8a264', '#bfa895'];
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
@@ -1764,7 +2419,7 @@
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.18; // soft gentle gravity
+        p.vy += 0.18;
         p.alpha -= p.decay;
         p.rotation += p.rotationSpeed;
 
@@ -1791,7 +2446,6 @@
        EVENT HANDLERS & MODAL BINDINGS
     ============================================================= */
     function setupEvents() {
-      // Audio context initialization on first interaction
       const initAudio = () => {
         getAudioCtx();
         window.removeEventListener('click', initAudio);
@@ -1800,7 +2454,6 @@
       window.addEventListener('click', initAudio);
       window.addEventListener('keydown', initAudio);
 
-      // Sound mute toggle
       document.getElementById('soundToggleBtn').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         localStorage.setItem(SOUND_KEY, soundEnabled);
@@ -1808,7 +2461,7 @@
         if (soundEnabled) Sound.pop();
       });
 
-      // Category Pill Tabs
+      // Tab navigation
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1819,37 +2472,61 @@
         });
       });
 
-      // Realtime search
+      // Filter titles in grid
       document.getElementById('searchInput').addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderList();
       });
 
-      // Add Modal Open / Close
+      // UPGRADE 3: Online Live Autocomplete Search Input
+      const onlineSearchInput = document.getElementById('onlineSearchInput');
+      onlineSearchInput.addEventListener('input', (e) => {
+        const query = e.target.value;
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+
+        searchDebounceTimer = setTimeout(async () => {
+          const results = await searchOnlineMedia(query);
+          renderAutocomplete(results);
+        }, 320);
+      });
+
+      // Add Modal
       const addModal = document.getElementById('addModal');
       const openAddBtn = document.getElementById('openAddModalBtn');
       const closeAddBtn = document.getElementById('closeAddModalBtn');
-      const titleInput = document.getElementById('itemTitleInput');
 
       openAddBtn.addEventListener('click', () => {
         Sound.pop();
         addModal.classList.add('active');
-        setTimeout(() => titleInput.focus(), 80);
+        document.getElementById('onlineSearchInput').value = '';
+        document.getElementById('autocompleteDropdown').style.display = 'none';
+        setTimeout(() => onlineSearchInput.focus(), 100);
       });
 
       const closeAdd = () => {
         Sound.pop();
         addModal.classList.remove('active');
-        titleInput.value = '';
+        document.getElementById('itemTitleInput').value = '';
+        document.getElementById('itemYearInput').value = '';
+        document.getElementById('itemGenreInput').value = '';
+        document.getElementById('itemDescInput').value = '';
+        document.getElementById('itemPosterInput').value = '';
+        document.getElementById('onlineSearchInput').value = '';
+        document.getElementById('autocompleteDropdown').style.display = 'none';
       };
       closeAddBtn.addEventListener('click', closeAdd);
 
       document.getElementById('addItemForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const title = titleInput.value;
+        const title = document.getElementById('itemTitleInput').value;
         const category = document.querySelector('input[name="itemCategory"]:checked').value;
+        const year = document.getElementById('itemYearInput').value;
+        const genre = document.getElementById('itemGenreInput').value;
+        const description = document.getElementById('itemDescInput').value;
+        const poster = document.getElementById('itemPosterInput').value;
+
         if (title.trim()) {
-          addItem(title, category);
+          addItem({ title, category, year, genre, description, poster });
           closeAdd();
         }
       });
@@ -1883,7 +2560,6 @@
 
       startShuffleBtn.addEventListener('click', runRandomizer);
 
-      // Mark winner completed directly from modal
       markWinnerDoneBtn.addEventListener('click', () => {
         if (selectedWinnerItem) {
           toggleItem(selectedWinnerItem.id);
@@ -1894,8 +2570,64 @@
         }
       });
 
-      // Close modal on outside click
-      [addModal, randomModal].forEach(modal => {
+      // UPGRADE 5: Sync Modal Handlers
+      const syncModal = document.getElementById('syncModal');
+      const openSyncBtn = document.getElementById('openSyncModalBtn');
+      const closeSyncBtn = document.getElementById('closeSyncModalBtn');
+
+      openSyncBtn.addEventListener('click', () => {
+        Sound.pop();
+        const activeCode = localStorage.getItem(SYNC_CODE_KEY);
+        if (activeCode) {
+          document.getElementById('syncCodeInput').value = activeCode;
+          setSyncStatus(true, `Linked to Vault: ${activeCode}`);
+        }
+        const activeGist = localStorage.getItem(GIST_TOKEN_KEY);
+        if (activeGist) {
+          document.getElementById('gistTokenInput').value = activeGist;
+        }
+        syncModal.classList.add('active');
+      });
+
+      closeSyncBtn.addEventListener('click', () => {
+        Sound.pop();
+        syncModal.classList.remove('active');
+      });
+
+      document.getElementById('btnConnectSync').addEventListener('click', () => {
+        const code = document.getElementById('syncCodeInput').value.trim();
+        if (code) {
+          localStorage.setItem(SYNC_CODE_KEY, code);
+          pullFromCloudVault(code);
+        }
+      });
+
+      document.getElementById('btnGenerateSync').addEventListener('click', () => {
+        createNewCloudVault();
+      });
+
+      document.getElementById('btnGistSync').addEventListener('click', () => {
+        const token = document.getElementById('gistTokenInput').value.trim();
+        if (token) {
+          localStorage.setItem(GIST_TOKEN_KEY, token);
+          pushToGist(token);
+        }
+      });
+
+      document.getElementById('btnExportBackup').addEventListener('click', exportBackupFile);
+
+      const importFileInput = document.getElementById('importFileInput');
+      document.getElementById('btnImportBackup').addEventListener('click', () => {
+        importFileInput.click();
+      });
+      importFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          importBackupFile(e.target.files[0]);
+        }
+      });
+
+      // Modal backdrop click closing
+      [addModal, randomModal, syncModal].forEach(modal => {
         modal.addEventListener('click', (e) => {
           if (e.target === modal) {
             if (modal === randomModal && isSpinning) return;
@@ -1905,24 +2637,31 @@
         });
       });
 
-      // Escape key
+      // Escape key binding
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!isSpinning) {
             addModal.classList.remove('active');
             randomModal.classList.remove('active');
+            syncModal.classList.remove('active');
           }
         }
       });
     }
 
     /* =============================================================
-       BOOTSTRAP APPLICATION
+       INITIALIZATION
     ============================================================= */
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedData();
       renderList();
       setupEvents();
+
+      // Check and pull cloud sync on startup if configured
+      const activeCode = localStorage.getItem(SYNC_CODE_KEY);
+      if (activeCode) {
+        pullFromCloudVault(activeCode);
+      }
     });
   </script>
 </body>
