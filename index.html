@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Private Archive — Media Collection</title>
 
-  <!-- UPGRADE 1: CUSTOM EMBEDDED SVG FAVICON -->
+  <!-- CUSTOM EMBEDDED SVG FAVICON -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2317120f'/%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='none' stroke='%23cbb082' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Cpath d='M14 16h20v16H14z' fill='none' stroke='%23dfc28e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 20h20M14 28h20M19 16v16M29 16v16' stroke='%23cbb082' stroke-opacity='0.4' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpolygon points='22 21 28 24 22 27' fill='%23f7e7ce'/%3E%3Ccircle cx='35' cy='13' r='2' fill='%23dfc28e'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,6 +204,11 @@
       transform: translateY(0) scale(0.98);
     }
 
+    .btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.74rem;
+    }
+
     .btn-gold {
       background: linear-gradient(135deg, #cbb082 0%, #b89968 100%);
       color: #1a1410;
@@ -229,6 +234,18 @@
       border-color: var(--gold-rich);
     }
 
+    .btn-danger-soft {
+      background: rgba(224, 122, 95, 0.1);
+      border-color: rgba(224, 122, 95, 0.3);
+      color: #f7b29d;
+    }
+
+    .btn-danger-soft:hover {
+      background: rgba(224, 122, 95, 0.2);
+      border-color: #e07a5f;
+      color: #ffd0c2;
+    }
+
     .btn-icon-only {
       width: 40px;
       height: 40px;
@@ -240,6 +257,7 @@
     .sync-status-dot {
       width: 8px;
       height: 8px;
+      min-width: 8px;
       border-radius: 50%;
       background: #10b981;
       box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
@@ -249,6 +267,11 @@
     .sync-status-dot.idle {
       background: var(--gold-muted);
       box-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .sync-status-dot.error {
+      background: #e07a5f;
+      box-shadow: 0 0 8px rgba(224, 122, 95, 0.6);
     }
 
     /* -------------------------------------------------------------
@@ -718,7 +741,7 @@
     }
 
     /* -------------------------------------------------------------
-       MODAL SYSTEM & AUTOCOMPLETE SEARCH (UPGRADE 3)
+       MODAL SYSTEM & AUTOCOMPLETE SEARCH
     -------------------------------------------------------------- */
     .modal-backdrop {
       position: fixed;
@@ -742,7 +765,7 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
       background: #17120f;
@@ -752,7 +775,7 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px var(--gold-glow-subtle);
       display: flex;
       flex-direction: column;
-      gap: 1.4rem;
+      gap: 1.35rem;
       transform: translateY(20px) scale(0.96);
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
@@ -808,12 +831,12 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
       position: relative;
     }
 
     .form-group label {
-      font-size: 0.775rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--gold-muted);
       text-transform: uppercase;
@@ -825,9 +848,9 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-md);
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
       color: var(--ivory-pure);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-family: inherit;
       outline: none;
       transition: var(--transition-smooth);
@@ -837,6 +860,69 @@
       border-color: var(--gold-border-focus);
       background: rgba(255, 255, 255, 0.06);
       box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    /* Search Provider Bar & Config Drawer */
+    .search-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .provider-status-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .provider-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.16rem 0.5rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--gold-border);
+      color: var(--mocha-muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .provider-pill.active {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+    }
+
+    .api-config-drawer {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .api-config-drawer.open {
+      display: flex;
+    }
+
+    .api-hint {
+      font-size: 0.74rem;
+      color: var(--mocha-muted);
+      line-height: 1.4;
+    }
+
+    .api-hint a {
+      color: var(--gold-rich);
+      text-decoration: none;
+    }
+
+    .api-hint a:hover {
+      text-decoration: underline;
     }
 
     /* Live Online Autocomplete Dropdown */
@@ -854,6 +940,13 @@
       overflow-y: auto;
       z-index: 100;
       display: none;
+    }
+
+    .autocomplete-status {
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--mocha-muted);
+      text-align: center;
     }
 
     .autocomplete-item {
@@ -907,6 +1000,16 @@
       display: flex;
       align-items: center;
       gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .source-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--champagne-shimmer);
     }
 
     .category-radio-group {
@@ -1050,7 +1153,7 @@
     }
 
     /* -------------------------------------------------------------
-       SYNC & BACKUP MODAL (UPGRADE 5)
+       SYNC & BACKUP MODAL
     -------------------------------------------------------------- */
     .sync-card {
       background: rgba(255, 255, 255, 0.02);
@@ -1072,14 +1175,15 @@
 
     .sync-status-banner {
       font-size: 0.8rem;
-      padding: 0.55rem 0.85rem;
+      padding: 0.65rem 0.9rem;
       border-radius: var(--radius-sm);
       background: rgba(203, 176, 130, 0.08);
       border: 1px solid rgba(203, 176, 130, 0.15);
       color: var(--ivory-soft);
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.6rem;
+      line-height: 1.35;
     }
 
     footer {
@@ -1126,7 +1230,6 @@
     <header>
       <div class="top-bar">
         <div class="brand-block">
-          <!-- UPGRADE 1: CUSTOM SCALABLE SVG LOGO EMBEDDED IN HEADER -->
           <div class="monogram-badge" title="Private Media Archive">
             <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
               <rect x="3" y="3" width="42" height="42" rx="10" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.8"/>
@@ -1151,7 +1254,6 @@
             </svg>
           </button>
 
-          <!-- UPGRADE 5: CLOUD SYNC & BACKUP MODAL TRIGGER -->
           <button class="btn btn-champagne" id="openSyncModalBtn" title="Cross-Device Cloud Sync & Backup">
             <span class="sync-status-dot idle" id="syncStatusIndicator"></span>
             <span>Cloud Sync</span>
@@ -1252,7 +1354,7 @@
     </footer>
   </div>
 
-  <!-- UPGRADE 3: ADD ITEM MODAL WITH INSTANT NO-KEY LIVE ONLINE SEARCH -->
+  <!-- ADD ITEM MODAL WITH TMDB, RAWG & BUILT-IN LIVE ONLINE SEARCH -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1263,6 +1365,45 @@
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
+      </div>
+
+      <!-- Search Engine Status & Toggle -->
+      <div class="search-label-row">
+        <div class="provider-status-row">
+          <span class="provider-pill" id="tmdbStatusPill">TMDB: Off</span>
+          <span class="provider-pill" id="rawgStatusPill">RAWG: Off</span>
+        </div>
+        <button type="button" class="btn btn-champagne btn-sm" id="toggleApiConfigBtn">
+          Configure TMDB / RAWG
+        </button>
+      </div>
+
+      <!-- Expandable TMDB & RAWG API Configuration Drawer -->
+      <div class="api-config-drawer" id="apiConfigDrawer">
+        <p class="api-hint">
+          Connect free API keys for richer posters, years, genres, and synopses. Keys are stored only in your browser's <code>localStorage</code>. Without keys, search falls back to iTunes &amp; CheapShark.
+        </p>
+
+        <div class="form-group">
+          <label for="tmdbKeyInput">TMDB API Key or Read Access Token (Movies &amp; TV)</label>
+          <input type="password" id="tmdbKeyInput" class="form-input" placeholder="Paste TMDB v3 key or v4 Bearer token..." autocomplete="off">
+          <span class="api-hint">Get a free key at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org/settings/api</a></span>
+        </div>
+
+        <div class="form-group">
+          <label for="rawgKeyInput">RAWG API Key (Video Games)</label>
+          <input type="password" id="rawgKeyInput" class="form-input" placeholder="Paste RAWG API key..." autocomplete="off">
+          <span class="api-hint">Get a free key at <a href="https://rawg.io/apidocs" target="_blank" rel="noopener">rawg.io/apidocs</a></span>
+        </div>
+
+        <div style="display: flex; gap: 0.6rem;">
+          <button type="button" class="btn btn-gold btn-sm" id="saveApiKeysBtn" style="flex: 1; justify-content: center;">
+            Save API Keys
+          </button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="clearApiKeysBtn">
+            Clear Keys
+          </button>
+        </div>
       </div>
 
       <!-- Live Online Search Field (Auto-Fills Details) -->
@@ -1333,7 +1474,7 @@
     </div>
   </div>
 
-  <!-- RANDOMIZER MODAL (UPGRADE 2: TRUE UNBIASED CRYPTOGRAPHIC RANDOMNESS) -->
+  <!-- RANDOMIZER MODAL -->
   <div class="modal-backdrop" id="randomModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1400,7 +1541,7 @@
     </div>
   </div>
 
-  <!-- UPGRADE 5: ZERO-CONFIG CROSS-DEVICE SYNC & BACKUP MODAL -->
+  <!-- CLOUD SYNC & BACKUP MODAL -->
   <div class="modal-backdrop" id="syncModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1418,42 +1559,50 @@
         <span id="syncBannerText">Local storage active. Not synced to cloud.</span>
       </div>
 
-      <!-- Zero-Signup Cloud Passphrase / Sync Code -->
+      <!-- 1. GitHub Gist Sync (Recommended, Permanent, Two-Way) -->
       <div class="sync-card">
-        <h4>1. Instant Cross-Device Sync (No Signup)</h4>
+        <h4>1. GitHub Gist Sync (Recommended)</h4>
         <p style="font-size: 0.8rem; color: var(--mocha-muted); line-height: 1.4;">
-          Type or generate a Sync Code / Passphrase. Enter this same code on your phone, laptop, or tablet to sync your checklist automatically.
+          Paste a GitHub Personal Access Token (with <code>gist</code> scope). Automatically finds your existing archive Gist on any device and syncs two-way.
+        </p>
+        <div class="form-group">
+          <input type="password" id="gistTokenInput" class="form-input" placeholder="GitHub PAT (ghp_... or github_pat_...)">
+        </div>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button class="btn btn-gold" id="btnGistSync" style="flex: 1; justify-content: center;">
+            Sync Now
+          </button>
+          <button class="btn btn-danger-soft" id="btnGistDisconnect" style="justify-content: center;">
+            Unlink
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Zero-Signup Quick Cloud Vault -->
+      <div class="sync-card">
+        <h4>2. Quick Cloud Vault (No Signup)</h4>
+        <p style="font-size: 0.8rem; color: var(--mocha-muted); line-height: 1.4;">
+          Click <strong>Generate Vault ID</strong> to create a cloud vault, then paste that exact ID on your other devices to link them.
         </p>
 
         <div class="form-group">
-          <input type="text" id="syncCodeInput" class="form-input" placeholder="e.g. ivory-archive-789 or click Generate">
+          <input type="text" id="syncCodeInput" class="form-input" placeholder="Paste existing Vault ID or click Generate">
         </div>
 
         <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-          <button class="btn btn-gold" id="btnConnectSync" style="flex: 1; justify-content: center;">
-            Link &amp; Sync
+          <button class="btn btn-champagne" id="btnConnectSync" style="flex: 1; justify-content: center;">
+            Link Vault ID
           </button>
           <button class="btn btn-champagne" id="btnGenerateSync" style="flex: 1; justify-content: center;">
-            Generate Code
+            Generate Vault ID
+          </button>
+          <button class="btn btn-danger-soft" id="btnVaultDisconnect" style="justify-content: center;">
+            Unlink
           </button>
         </div>
       </div>
 
-      <!-- Optional GitHub Gist Sync -->
-      <div class="sync-card">
-        <h4>2. GitHub Gist Sync (Optional)</h4>
-        <p style="font-size: 0.8rem; color: var(--mocha-muted); line-height: 1.4;">
-          Have a GitHub Personal Access Token (with <code>gist</code> permission)? Paste it to store your archive permanently in a private Gist.
-        </p>
-        <div class="form-group">
-          <input type="password" id="gistTokenInput" class="form-input" placeholder="GitHub PAT (ghp_...)">
-        </div>
-        <button class="btn btn-champagne" id="btnGistSync" style="justify-content: center;">
-          Sync with GitHub Gist
-        </button>
-      </div>
-
-      <!-- One-Click Export / Import Backup -->
+      <!-- 3. One-Click Export / Import Backup -->
       <div class="sync-card">
         <h4>3. Hard File Backup</h4>
         <p style="font-size: 0.8rem; color: var(--mocha-muted); line-height: 1.4;">
@@ -1476,24 +1625,32 @@
 
   <!-- APPLICATION LOGIC -->
   <script>
-    /* =============================================================
-       UPGRADE 4: AUTO-DETECT & SPLIT BUNDLED TRILOGIES / FRANCHISES
-       The Godfather, The Apu Trilogy, Dune, and Kill Bill are split
-       into their individual entries with rich metadata out-of-the-box.
-    ============================================================= */
     const STORAGE_KEY = 'archive_media_data_v3';
+    const UPDATED_AT_KEY = 'archive_media_updated_v3';
     const SOUND_KEY = 'archive_media_sound_v3';
     const SYNC_CODE_KEY = 'archive_sync_code_v3';
     const GIST_TOKEN_KEY = 'archive_gist_token_v3';
     const GIST_ID_KEY = 'archive_gist_id_v3';
+    const TMDB_KEY_STORAGE = 'archive_tmdb_key_v3';
+    const RAWG_KEY_STORAGE = 'archive_rawg_key_v3';
+    const GIST_FILENAME = 'nexus-media-archive.json';
+
+    const TMDB_GENRES = {
+      28: 'Action', 12: 'Adventure', 16: 'Animation', 35: 'Comedy', 80: 'Crime',
+      99: 'Documentary', 18: 'Drama', 10751: 'Family', 14: 'Fantasy', 36: 'History',
+      27: 'Horror', 10402: 'Music', 9648: 'Mystery', 10749: 'Romance', 878: 'Sci-Fi',
+      10770: 'TV Movie', 53: 'Thriller', 10752: 'War', 37: 'Western',
+      10759: 'Action & Adventure', 10762: 'Kids', 10763: 'News', 10764: 'Reality',
+      10765: 'Sci-Fi & Fantasy', 10766: 'Soap', 10767: 'Talk', 10768: 'War & Politics'
+    };
 
     const INITIAL_MEDIA = [
-      // The Godfather Trilogy (Split into individual films)
+      // The Godfather Trilogy
       { id: 'm_gf1', title: 'The Godfather', category: 'movie', year: '1972', genre: 'Crime / Drama', description: 'The aging patriarch of an organized crime dynasty transfers control to his reluctant son.', completed: false },
       { id: 'm_gf2', title: 'The Godfather Part II', category: 'movie', year: '1974', genre: 'Crime / Drama', description: 'The early life of Vito Corleone in 1920s New York is portrayed while Michael expands his grip.', completed: false },
       { id: 'm_gf3', title: 'The Godfather Part III', category: 'movie', year: '1990', genre: 'Crime / Drama', description: 'Michael Corleone seeks to legitimize his criminal empire and find a worthy successor.', completed: false },
 
-      // The Apu Trilogy (Split into individual films)
+      // The Apu Trilogy
       { id: 'm_apu1', title: 'Pather Panchali', category: 'movie', year: '1955', genre: 'Drama', description: 'Satyajit Ray\'s lyrical portrait of childhood and wonder in rural Bengal.', completed: false },
       { id: 'm_apu2', title: 'Aparajito', category: 'movie', year: '1956', genre: 'Drama', description: 'Apu leaves his ancestral village for Calcutta, navigating ambition and familial devotion.', completed: false },
       { id: 'm_apu3', title: 'Apur Sansar (The World of Apu)', category: 'movie', year: '1959', genre: 'Drama', description: 'The poignant concluding chapter of Apu\'s journey into adult life, love, and fatherhood.', completed: false },
@@ -1506,13 +1663,13 @@
       { id: 'm_7', title: 'Zodiac', category: 'movie', year: '2007', genre: 'Crime / Drama', description: 'A cartoonist becomes obsessed with tracking down the elusive Zodiac Killer in San Francisco.', completed: false },
       { id: 'm_8', title: 'The Odyssey', category: 'movie', year: '1997', genre: 'Adventure / Fantasy', description: 'Odysseus embarks on a ten-year voyage home to Ithaca after the fall of Troy.', completed: false },
 
-      // Dune Films (Split into Part 1 & Part 2)
+      // Dune Films
       { id: 'm_dune1', title: 'Dune: Part One', category: 'movie', year: '2021', genre: 'Sci-Fi / Adventure', description: 'Paul Atreides leads nomadic tribes on a harsh desert planet in a battle for spice.', completed: false },
       { id: 'm_dune2', title: 'Dune: Part Two', category: 'movie', year: '2024', genre: 'Sci-Fi / Adventure', description: 'Paul unites with Chani and the Fremen to wage war against House Harkonnen.', completed: false },
 
       { id: 'm_10', title: 'Whiplash', category: 'movie', year: '2014', genre: 'Drama / Music', description: 'A promising young drummer enrolls at a music conservatory where his instructor pushes him beyond limits.', completed: false },
 
-      // Kill Bill (Split into Vol. 1 & Vol. 2)
+      // Kill Bill
       { id: 'm_kb1', title: 'Kill Bill: Vol. 1', category: 'movie', year: '2003', genre: 'Action / Crime', description: 'A former assassin awakens from a coma to exact revenge on her murderous former squad.', completed: false },
       { id: 'm_kb2', title: 'Kill Bill: Vol. 2', category: 'movie', year: '2004', genre: 'Action / Crime', description: 'The Bride continues her quest of vengeance against her former master and lover, Bill.', completed: false },
 
@@ -1540,7 +1697,7 @@
     let searchQuery = '';
     let soundEnabled = true;
     let selectedWinnerItem = null;
-    let lastPickedId = null; // UPGRADE 2: Prevents picking identical title twice in a row
+    let lastPickedId = null;
 
     /* =============================================================
        WEB AUDIO SYNTHESIZER
@@ -1687,9 +1844,7 @@
     };
 
     /* =============================================================
-       UPGRADE 4 MIGRATION CHECK:
-       Detects if an existing local storage contains legacy bundled titles
-       and splits them into individual standalone items.
+       MIGRATION & LOCAL PERSISTENCE
     ============================================================= */
     function migrateBundledItems(items) {
       const splitMap = {
@@ -1717,7 +1872,7 @@
       const result = [];
 
       items.forEach(item => {
-        const key = item.title.toLowerCase().trim();
+        const key = (item.title || '').toLowerCase().trim();
         if (splitMap[key]) {
           changed = true;
           splitMap[key].forEach(sub => {
@@ -1734,6 +1889,10 @@
       return { result, changed };
     }
 
+    function getLocalUpdatedAt() {
+      return Number(localStorage.getItem(UPDATED_AT_KEY) || '0');
+    }
+
     function loadSavedData() {
       const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('archive_media_data_v2');
       if (saved) {
@@ -1747,7 +1906,7 @@
         }
       } else {
         mediaItems = [...INITIAL_MEDIA];
-        saveData(false);
+        saveData(false, 0);
       }
 
       const savedSound = localStorage.getItem(SOUND_KEY);
@@ -1757,8 +1916,10 @@
       updateSoundIcon();
     }
 
-    function saveData(triggerCloud = true) {
+    function saveData(triggerCloud = true, timestampOverride = null) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(mediaItems));
+      const ts = timestampOverride !== null ? timestampOverride : Date.now();
+      localStorage.setItem(UPDATED_AT_KEY, String(ts));
       if (triggerCloud) {
         debouncedCloudPush();
       }
@@ -1824,9 +1985,10 @@
           card.setAttribute('data-category', item.category);
           card.setAttribute('data-id', item.id);
 
-          const posterHtml = item.poster ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" class="card-poster" loading="lazy">` : '';
-          const yearHtml = item.year ? `<span class="meta-pill">${item.year}</span>` : '';
-          const genreHtml = item.genre ? `<span class="meta-pill">${item.genre}</span>` : '';
+          const safePoster = item.poster && /^https?:\/\//i.test(item.poster) ? escapeHtml(item.poster) : '';
+          const posterHtml = safePoster ? `<img src="${safePoster}" alt="${escapeHtml(item.title)}" class="card-poster" loading="lazy">` : '';
+          const yearHtml = item.year ? `<span class="meta-pill">${escapeHtml(item.year)}</span>` : '';
+          const genreHtml = item.genre ? `<span class="meta-pill">${escapeHtml(item.genre)}</span>` : '';
           const descHtml = item.description ? `<p class="card-desc-snippet">${escapeHtml(item.description)}</p>` : '';
 
           card.innerHTML = `
@@ -1839,7 +2001,7 @@
             ${posterHtml}
 
             <div class="media-info">
-              <span class="item-title" title="${item.title}">${escapeHtml(item.title)}</span>
+              <span class="item-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
               <div class="meta-tags-row">
                 ${getCategoryBadge(item.category)}
                 ${yearHtml}
@@ -1876,7 +2038,7 @@
     function escapeHtml(text) {
       if (!text) return '';
       const div = document.createElement('div');
-      div.textContent = text;
+      div.textContent = String(text);
       return div.innerHTML;
     }
 
@@ -1970,9 +2132,7 @@
     }
 
     /* =============================================================
-       UPGRADE 2: TRUE UNBIASED CRYPTOGRAPHIC RANDOMNESS
-       Uses rejection-sampled crypto.getRandomValues() across eligible
-       pool, preventing same title twice in a row (unless 1 remains).
+       TRUE UNBIASED CRYPTOGRAPHIC RANDOMNESS
     ============================================================= */
     let isSpinning = false;
 
@@ -1996,7 +2156,6 @@
         return eligibleItems[0];
       }
 
-      // Filter out last picked title to prevent repeating back-to-back
       let selectionPool = eligibleItems;
       if (lastPickedId) {
         const withoutLast = eligibleItems.filter(item => item.id !== lastPickedId);
@@ -2034,7 +2193,6 @@
       if (includeTv) candidateCategories.push('tv');
       if (includeGame) candidateCategories.push('game');
 
-      // CRITICAL RULE ENFORCED: Eligible pool contains ONLY uncompleted items
       const eligibleItems = mediaItems.filter(item => {
         return candidateCategories.includes(item.category) && !item.completed;
       });
@@ -2070,7 +2228,6 @@
           delay += Math.floor(ticks * 1.8);
           setTimeout(step, delay);
         } else {
-          // Cryptographic, unbiased pick without duplicate in a row
           const winner = selectCryptoWinner(eligibleItems);
           selectedWinnerItem = winner;
 
@@ -2093,83 +2250,214 @@
     }
 
     /* =============================================================
-       UPGRADE 3: INSTANT NO-KEY LIVE ONLINE SEARCH BAR
-       Uses public CORS-friendly endpoints (iTunes Search API for
-       Movies/TV, and CheapShark + Wikipedia for Games) to auto-fill.
+       LIVE ONLINE SEARCH: TMDB + RAWG (OPTIONAL) WITH FALLBACK
     ============================================================= */
     let searchDebounceTimer = null;
 
+    function updateProviderStatusPills() {
+      const tmdbKey = (localStorage.getItem(TMDB_KEY_STORAGE) || '').trim();
+      const rawgKey = (localStorage.getItem(RAWG_KEY_STORAGE) || '').trim();
+
+      const tmdbPill = document.getElementById('tmdbStatusPill');
+      const rawgPill = document.getElementById('rawgStatusPill');
+
+      if (tmdbKey) {
+        tmdbPill.textContent = 'TMDB: Connected';
+        tmdbPill.classList.add('active');
+      } else {
+        tmdbPill.textContent = 'TMDB: Off (iTunes fallback)';
+        tmdbPill.classList.remove('active');
+      }
+
+      if (rawgKey) {
+        rawgPill.textContent = 'RAWG: Connected';
+        rawgPill.classList.add('active');
+      } else {
+        rawgPill.textContent = 'RAWG: Off (CheapShark fallback)';
+        rawgPill.classList.remove('active');
+      }
+    }
+
+    async function fetchTmdbResults(cleanQuery, tmdbKey) {
+      // Support both v4 Read Access Token (JWT / long token) and v3 API Key
+      const isBearer = tmdbKey.startsWith('eyJ') || tmdbKey.length > 40;
+      const baseUrl = `https://api.themoviedb.org/3/search/multi?query=${encodeURIComponent(cleanQuery)}&include_adult=false&language=en-US&page=1`;
+      const url = isBearer ? baseUrl : `${baseUrl}&api_key=${encodeURIComponent(tmdbKey)}`;
+      const headers = isBearer ? { Authorization: `Bearer ${tmdbKey}`, accept: 'application/json' } : { accept: 'application/json' };
+
+      const res = await fetch(url, { headers });
+      if (!res.ok) {
+        throw new Error(`TMDB error ${res.status}`);
+      }
+      const data = await res.json();
+      if (!data.results) return [];
+
+      return data.results
+        .filter(item => item.media_type === 'movie' || item.media_type === 'tv')
+        .slice(0, 6)
+        .map(item => {
+          const isMovie = item.media_type === 'movie';
+          const genres = Array.isArray(item.genre_ids)
+            ? item.genre_ids.slice(0, 2).map(id => TMDB_GENRES[id]).filter(Boolean).join(' / ')
+            : '';
+          return {
+            title: isMovie ? item.title : item.name,
+            category: isMovie ? 'movie' : 'tv',
+            year: (isMovie ? item.release_date : item.first_air_date || '').substring(0, 4),
+            genre: genres || (isMovie ? 'Cinema' : 'Series'),
+            description: item.overview || '',
+            poster: item.poster_path ? `https://image.tmdb.org/t/p/w342${item.poster_path}` : '',
+            source: 'TMDB'
+          };
+        });
+    }
+
+    async function fetchRawgResults(cleanQuery, rawgKey) {
+      const url = `https://api.rawg.io/api/games?key=${encodeURIComponent(rawgKey)}&search=${encodeURIComponent(cleanQuery)}&page_size=5`;
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`RAWG error ${res.status}`);
+      }
+      const data = await res.json();
+      if (!Array.isArray(data.results)) return [];
+
+      return data.results.map(g => {
+        const genres = Array.isArray(g.genres) && g.genres.length > 0
+          ? g.genres.slice(0, 2).map(x => x.name).join(' / ')
+          : 'Video Game';
+        const platforms = Array.isArray(g.platforms)
+          ? g.platforms.slice(0, 3).map(p => p.platform?.name).filter(Boolean).join(', ')
+          : '';
+        const metaParts = [];
+        if (g.metacritic) metaParts.push(`Metacritic ${g.metacritic}`);
+        if (platforms) metaParts.push(platforms);
+
+        return {
+          rawgId: g.id,
+          title: g.name,
+          category: 'game',
+          year: g.released ? g.released.substring(0, 4) : '',
+          genre: genres,
+          description: metaParts.join(' • ') || 'Video game title',
+          poster: g.background_image || '',
+          source: 'RAWG'
+        };
+      });
+    }
+
+    async function fetchRawgGameSynopsis(rawgId) {
+      const rawgKey = (localStorage.getItem(RAWG_KEY_STORAGE) || '').trim();
+      if (!rawgId || !rawgKey) return '';
+      try {
+        const res = await fetch(`https://api.rawg.io/api/games/${rawgId}?key=${encodeURIComponent(rawgKey)}`);
+        if (!res.ok) return '';
+        const data = await res.json();
+        const text = (data.description_raw || '').replace(/\s+/g, ' ').trim();
+        return text.length > 180 ? text.substring(0, 177) + '...' : text;
+      } catch (e) {
+        return '';
+      }
+    }
+
     async function searchOnlineMedia(query) {
-      if (!query || query.trim().length < 2) return [];
+      if (!query || query.trim().length < 2) return { items: [], warnings: [] };
 
       const cleanQuery = query.trim();
-      const results = [];
+      const tmdbKey = (localStorage.getItem(TMDB_KEY_STORAGE) || '').trim();
+      const rawgKey = (localStorage.getItem(RAWG_KEY_STORAGE) || '').trim();
 
-      try {
-        // 1. Search Movies via iTunes Search API (Free, Public, CORS-friendly, Zero API Key)
+      const tasks = [];
+      const warnings = [];
+
+      // Movies & TV: TMDB if configured, otherwise iTunes fallback
+      if (tmdbKey) {
+        tasks.push(
+          fetchTmdbResults(cleanQuery, tmdbKey).catch(err => {
+            warnings.push('TMDB key error or rate limit');
+            return [];
+          })
+        );
+      } else {
         const movieUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&media=movie&limit=3`;
-        // 2. Search TV Shows via iTunes Search API
         const tvUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&media=tvShow&entity=tvSeason&limit=3`;
-        // 3. Search Video Games via CheapShark API (Free, Public, CORS-friendly)
-        const gameUrl = `https://www.cheapshark.com/api/1.0/games?title=${encodeURIComponent(cleanQuery)}&limit=3`;
 
-        const [movieRes, tvRes, gameRes] = await Promise.allSettled([
-          fetch(movieUrl).then(r => r.json()),
-          fetch(tvUrl).then(r => r.json()),
-          fetch(gameUrl).then(r => r.json())
-        ]);
-
-        if (movieRes.status === 'fulfilled' && movieRes.value.results) {
-          movieRes.value.results.forEach(m => {
-            results.push({
+        tasks.push(
+          fetch(movieUrl)
+            .then(r => r.json())
+            .then(d => (d.results || []).map(m => ({
               title: m.trackName || m.collectionName,
               category: 'movie',
               year: m.releaseDate ? m.releaseDate.substring(0, 4) : '',
               genre: m.primaryGenreName || 'Cinema',
               description: m.shortDescription || m.longDescription || '',
-              poster: m.artworkUrl100 ? m.artworkUrl100.replace('100x100bb', '600x600bb') : ''
-            });
-          });
-        }
+              poster: m.artworkUrl100 ? m.artworkUrl100.replace('100x100bb', '600x600bb') : '',
+              source: 'iTunes'
+            })))
+            .catch(() => [])
+        );
 
-        if (tvRes.status === 'fulfilled' && tvRes.value.results) {
-          tvRes.value.results.forEach(t => {
-            results.push({
+        tasks.push(
+          fetch(tvUrl)
+            .then(r => r.json())
+            .then(d => (d.results || []).map(t => ({
               title: t.collectionName || t.trackName,
               category: 'tv',
               year: t.releaseDate ? t.releaseDate.substring(0, 4) : '',
               genre: t.primaryGenreName || 'Series',
               description: t.shortDescription || t.longDescription || '',
-              poster: t.artworkUrl100 ? t.artworkUrl100.replace('100x100bb', '600x600bb') : ''
-            });
-          });
-        }
+              poster: t.artworkUrl100 ? t.artworkUrl100.replace('100x100bb', '600x600bb') : '',
+              source: 'iTunes'
+            })))
+            .catch(() => [])
+        );
+      }
 
-        if (gameRes.status === 'fulfilled' && Array.isArray(gameRes.value)) {
-          gameRes.value.forEach(g => {
-            results.push({
+      // Games: RAWG if configured, otherwise CheapShark fallback
+      if (rawgKey) {
+        tasks.push(
+          fetchRawgResults(cleanQuery, rawgKey).catch(err => {
+            warnings.push('RAWG key error or rate limit');
+            return [];
+          })
+        );
+      } else {
+        const gameUrl = `https://www.cheapshark.com/api/1.0/games?title=${encodeURIComponent(cleanQuery)}&limit=3`;
+        tasks.push(
+          fetch(gameUrl)
+            .then(r => r.json())
+            .then(d => (Array.isArray(d) ? d : []).map(g => ({
               title: g.external,
               category: 'game',
               year: '',
               genre: 'Video Game',
               description: 'Video game title',
-              poster: g.thumb || ''
-            });
-          });
-        }
-      } catch (err) {
-        console.warn('Online live search fallback:', err);
+              poster: g.thumb || '',
+              source: 'CheapShark'
+            })))
+            .catch(() => [])
+        );
       }
 
-      return results;
+      const settled = await Promise.all(tasks);
+      const items = settled.flat().filter(item => item && item.title);
+
+      return { items, warnings };
     }
 
-    function renderAutocomplete(results) {
+    function renderAutocomplete(payload) {
       const dropdown = document.getElementById('autocompleteDropdown');
       dropdown.innerHTML = '';
 
-      if (!results || results.length === 0) {
-        dropdown.style.display = 'none';
+      const results = payload?.items || [];
+      const warnings = payload?.warnings || [];
+
+      if (results.length === 0) {
+        if (warnings.length > 0) {
+          dropdown.innerHTML = `<div class="autocomplete-status" style="color: #f7b29d;">${escapeHtml(warnings.join(' • '))}. Check your API key in Configure TMDB / RAWG.</div>`;
+          dropdown.style.display = 'block';
+        } else {
+          dropdown.style.display = 'none';
+        }
         return;
       }
 
@@ -2177,8 +2465,9 @@
         const item = document.createElement('div');
         item.className = 'autocomplete-item';
 
-        const thumbImg = res.poster
-          ? `<img src="${res.poster}" class="auto-thumb" alt="poster">`
+        const safePoster = res.poster && /^https?:\/\//i.test(res.poster) ? escapeHtml(res.poster) : '';
+        const thumbImg = safePoster
+          ? `<img src="${safePoster}" class="auto-thumb" alt="poster">`
           : `<div class="auto-thumb" style="display:flex;align-items:center;justify-content:center;color:var(--mocha-muted);">★</div>`;
 
         item.innerHTML = `
@@ -2187,19 +2476,19 @@
             <span class="auto-title">${escapeHtml(res.title)}</span>
             <div class="auto-meta">
               <span class="category-badge ${res.category}">${res.category.toUpperCase()}</span>
-              ${res.year ? `<span>• ${res.year}</span>` : ''}
-              ${res.genre ? `<span>• ${res.genre}</span>` : ''}
+              ${res.source ? `<span class="source-tag">${escapeHtml(res.source)}</span>` : ''}
+              ${res.year ? `<span>• ${escapeHtml(res.year)}</span>` : ''}
+              ${res.genre ? `<span>• ${escapeHtml(res.genre)}</span>` : ''}
             </div>
           </div>
         `;
 
-        item.addEventListener('click', () => {
-          // Auto-fill all inputs
+        item.addEventListener('click', async () => {
           document.getElementById('itemTitleInput').value = res.title;
-          document.getElementById('itemYearInput').value = res.year;
-          document.getElementById('itemGenreInput').value = res.genre;
-          document.getElementById('itemDescInput').value = res.description;
-          document.getElementById('itemPosterInput').value = res.poster;
+          document.getElementById('itemYearInput').value = res.year || '';
+          document.getElementById('itemGenreInput').value = res.genre || '';
+          document.getElementById('itemDescInput').value = res.description || '';
+          document.getElementById('itemPosterInput').value = res.poster || '';
 
           const radio = document.querySelector(`input[name="itemCategory"][value="${res.category}"]`);
           if (radio) radio.checked = true;
@@ -2207,6 +2496,14 @@
           dropdown.style.display = 'none';
           document.getElementById('onlineSearchInput').value = res.title;
           Sound.pop();
+
+          // If RAWG game was picked, fetch full synopsis in the background
+          if (res.source === 'RAWG' && res.rawgId) {
+            const synopsis = await fetchRawgGameSynopsis(res.rawgId);
+            if (synopsis && document.getElementById('itemTitleInput').value === res.title) {
+              document.getElementById('itemDescInput').value = synopsis;
+            }
+          }
         });
 
         dropdown.appendChild(item);
@@ -2216,123 +2513,283 @@
     }
 
     /* =============================================================
-       UPGRADE 5: ZERO-CONFIG CROSS-DEVICE SYNC & BACKUP ENGINE
+       CLOUD SYNC & BACKUP ENGINE (FIXED TWO-WAY GIST + VAULT)
     ============================================================= */
     let cloudSyncTimeout = null;
 
     function debouncedCloudPush() {
       if (cloudSyncTimeout) clearTimeout(cloudSyncTimeout);
-      cloudSyncTimeout = setTimeout(pushToCloudVault, 1200);
+      cloudSyncTimeout = setTimeout(() => {
+        pushAllConfiguredClouds();
+      }, 1000);
     }
 
-    async function pushToCloudVault() {
+    async function pushAllConfiguredClouds() {
       const syncCode = localStorage.getItem(SYNC_CODE_KEY);
       const gistToken = localStorage.getItem(GIST_TOKEN_KEY);
 
-      if (syncCode) {
-        try {
-          await fetch(`https://jsonblob.com/api/jsonBlob/${syncCode}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ version: 3, lastUpdated: Date.now(), items: mediaItems })
-          });
-          setSyncStatus(true, 'Cloud Vault in sync');
-        } catch (e) {
-          console.warn('Sync push notice:', e);
-        }
-      }
-
       if (gistToken) {
-        pushToGist(gistToken);
+        await pushToGist(gistToken);
+      }
+      if (syncCode) {
+        await pushToCloudVault(syncCode);
       }
     }
 
-    async function pullFromCloudVault(syncCode) {
-      if (!syncCode) return;
+    function applyRemoteArchive(remoteItems, remoteUpdatedAt, sourceLabel) {
+      const { result } = migrateBundledItems(remoteItems);
+      mediaItems = result;
+      saveData(false, remoteUpdatedAt || Date.now());
+      renderList();
+      updateRandomizerPills();
+      setSyncStatus('synced', `Synced from ${sourceLabel}`);
+    }
+
+    // --- GITHUB GIST TWO-WAY SYNC ---
+    function getGistHeaders(token) {
+      return {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+    }
+
+    async function findExistingArchiveGist(token) {
+      const res = await fetch('https://api.github.com/gists?per_page=100', {
+        headers: getGistHeaders(token)
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub HTTP ${res.status}`);
+      }
+      const gists = await res.json();
+      return gists.find(g => g.files && g.files[GIST_FILENAME]) || null;
+    }
+
+    async function pullFromGist(token, { pushIfLocalNewer = true } = {}) {
+      if (!token) return;
       try {
-        setSyncStatus(null, 'Syncing with cloud...');
-        const res = await fetch(`https://jsonblob.com/api/jsonBlob/${syncCode}`, {
-          headers: { 'Accept': 'application/json' }
-        });
-        if (!res.ok) throw new Error('Code not found');
-        const data = await res.json();
-        if (data && Array.isArray(data.items)) {
-          mediaItems = data.items;
-          saveData(false);
-          renderList();
-          updateRandomizerPills();
-          setSyncStatus(true, `Connected to Vault (${syncCode})`);
+        setSyncStatus('idle', 'Checking GitHub Gist...');
+        let gistId = localStorage.getItem(GIST_ID_KEY);
+        let gistData = null;
+
+        if (gistId) {
+          const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+            headers: getGistHeaders(token)
+          });
+          if (res.status === 404) {
+            localStorage.removeItem(GIST_ID_KEY);
+            gistId = null;
+          } else if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.message || `GitHub HTTP ${res.status}`);
+          } else {
+            gistData = await res.json();
+          }
+        }
+
+        if (!gistData) {
+          const found = await findExistingArchiveGist(token);
+          if (found) {
+            gistId = found.id;
+            localStorage.setItem(GIST_ID_KEY, gistId);
+            const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+              headers: getGistHeaders(token)
+            });
+            if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`);
+            gistData = await res.json();
+          }
+        }
+
+        if (!gistData || !gistData.files || !gistData.files[GIST_FILENAME]) {
+          // No Gist exists yet — create it from current local items
+          await pushToGist(token);
+          return;
+        }
+
+        const rawContent = gistData.files[GIST_FILENAME].content;
+        const parsed = JSON.parse(rawContent);
+
+        // Support both legacy array format and { version, lastUpdated, items } format
+        const remoteItems = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+        const remoteUpdated = Array.isArray(parsed)
+          ? new Date(gistData.updated_at).getTime()
+          : Number(parsed.lastUpdated || new Date(gistData.updated_at).getTime());
+
+        if (!remoteItems) {
+          throw new Error('Gist file format invalid');
+        }
+
+        const localUpdated = getLocalUpdatedAt();
+        if (remoteUpdated > localUpdated || localUpdated === 0) {
+          applyRemoteArchive(remoteItems, remoteUpdated, 'GitHub Gist');
           Sound.completeChime();
+        } else if (pushIfLocalNewer && localUpdated > remoteUpdated) {
+          await pushToGist(token);
+        } else {
+          setSyncStatus('synced', 'GitHub Gist is up to date');
         }
       } catch (err) {
-        setSyncStatus(false, 'Unable to locate vault for code');
+        setSyncStatus('error', `GitHub Gist error: ${err.message}`);
+        Sound.uncheck();
+      }
+    }
+
+    async function pushToGist(token) {
+      if (!token) return;
+      let gistId = localStorage.getItem(GIST_ID_KEY);
+      const payloadData = {
+        version: 3,
+        lastUpdated: getLocalUpdatedAt() || Date.now(),
+        items: mediaItems
+      };
+      const payload = {
+        description: 'Private Media Archive Data Backup',
+        public: false,
+        files: {
+          [GIST_FILENAME]: {
+            content: JSON.stringify(payloadData, null, 2)
+          }
+        }
+      };
+
+      try {
+        setSyncStatus('idle', 'Uploading to GitHub Gist...');
+        let res;
+        if (gistId) {
+          res = await fetch(`https://api.github.com/gists/${gistId}`, {
+            method: 'PATCH',
+            headers: getGistHeaders(token),
+            body: JSON.stringify(payload)
+          });
+          if (res.status === 404) {
+            localStorage.removeItem(GIST_ID_KEY);
+            gistId = null;
+          }
+        }
+
+        if (!gistId) {
+          res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: getGistHeaders(token),
+            body: JSON.stringify(payload)
+          });
+        }
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub HTTP ${res.status}`);
+        }
+
+        const savedGist = await res.json();
+        if (savedGist.id) {
+          localStorage.setItem(GIST_ID_KEY, savedGist.id);
+        }
+        setSyncStatus('synced', 'GitHub Gist in sync');
+      } catch (err) {
+        setSyncStatus('error', `GitHub Gist push failed: ${err.message}`);
+      }
+    }
+
+    // --- QUICK CLOUD VAULT (JSONBLOB) ---
+    async function pushToCloudVault(syncCode) {
+      if (!syncCode) return;
+      try {
+        const res = await fetch(`https://jsonblob.com/api/jsonBlob/${encodeURIComponent(syncCode)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            version: 3,
+            lastUpdated: getLocalUpdatedAt() || Date.now(),
+            items: mediaItems
+          })
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        setSyncStatus('synced', `Cloud Vault in sync (${syncCode})`);
+      } catch (e) {
+        setSyncStatus('error', `Cloud Vault push failed (${e.message}). Try GitHub Gist or Export Backup.`);
+      }
+    }
+
+    async function pullFromCloudVault(syncCode, { isInitialLink = false } = {}) {
+      if (!syncCode) return;
+      try {
+        setSyncStatus('idle', 'Syncing with Cloud Vault...');
+        const res = await fetch(`https://jsonblob.com/api/jsonBlob/${encodeURIComponent(syncCode)}`, {
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 404 ? 'Vault ID not found' : `HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        if (!data || !Array.isArray(data.items)) {
+          throw new Error('Invalid vault payload');
+        }
+
+        const remoteUpdated = Number(data.lastUpdated || 0);
+        const localUpdated = getLocalUpdatedAt();
+
+        if (isInitialLink || remoteUpdated > localUpdated || localUpdated === 0) {
+          localStorage.setItem(SYNC_CODE_KEY, syncCode);
+          applyRemoteArchive(data.items, remoteUpdated || Date.now(), `Vault (${syncCode})`);
+          Sound.completeChime();
+        } else if (localUpdated > remoteUpdated) {
+          await pushToCloudVault(syncCode);
+        } else {
+          setSyncStatus('synced', `Connected to Vault (${syncCode})`);
+        }
+      } catch (err) {
+        setSyncStatus('error', `Vault sync failed: ${err.message}. Tip: Use GitHub Gist for reliable cross-device sync.`);
         Sound.uncheck();
       }
     }
 
     async function createNewCloudVault() {
       try {
-        setSyncStatus(null, 'Provisioning cloud vault...');
+        setSyncStatus('idle', 'Provisioning cloud vault...');
         const res = await fetch('https://jsonblob.com/api/jsonBlob', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ version: 3, lastUpdated: Date.now(), items: mediaItems })
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            version: 3,
+            lastUpdated: getLocalUpdatedAt() || Date.now(),
+            items: mediaItems
+          })
         });
-        const blobId = res.headers.get('Location')?.split('/').pop() || res.headers.get('x-jsonblob-id');
-        if (blobId) {
-          localStorage.setItem(SYNC_CODE_KEY, blobId);
-          document.getElementById('syncCodeInput').value = blobId;
-          setSyncStatus(true, `New Vault Created: ${blobId}`);
-          Sound.completeChime();
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
         }
+        const locationHeader = res.headers.get('Location') || res.headers.get('location') || '';
+        const blobId = locationHeader.split('/').pop() || res.headers.get('x-jsonblob-id');
+        if (!blobId) {
+          throw new Error('Browser blocked Vault ID header (CORS). Use GitHub Gist or Export Backup.');
+        }
+        localStorage.setItem(SYNC_CODE_KEY, blobId);
+        document.getElementById('syncCodeInput').value = blobId;
+        setSyncStatus('synced', `New Vault Created: ${blobId}`);
+        Sound.completeChime();
       } catch (e) {
-        setSyncStatus(false, 'Vault generation failed');
+        setSyncStatus('error', `Vault creation failed: ${e.message}`);
+        Sound.uncheck();
       }
     }
 
-    async function pushToGist(token) {
-      const gistId = localStorage.getItem(GIST_ID_KEY);
-      const payload = {
-        description: 'Private Media Archive Data Backup',
-        public: false,
-        files: { 'nexus-media-archive.json': { content: JSON.stringify(mediaItems, null, 2) } }
-      };
-
-      try {
-        if (gistId) {
-          await fetch(`https://api.github.com/gists/${gistId}`, {
-            method: 'PATCH',
-            headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } else {
-          const res = await fetch('https://api.github.com/gists', {
-            method: 'POST',
-            headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const created = await res.json();
-          if (created.id) localStorage.setItem(GIST_ID_KEY, created.id);
-        }
-        setSyncStatus(true, 'GitHub Gist updated');
-      } catch (e) {
-        console.warn('Gist sync notice:', e);
-      }
-    }
-
-    function setSyncStatus(isSynced, message) {
+    function setSyncStatus(state, message) {
       const dot = document.getElementById('syncStatusIndicator');
       const bannerDot = document.getElementById('syncBannerDot');
       const bannerText = document.getElementById('syncBannerText');
 
-      if (isSynced === true) {
+      dot.style.background = '';
+      bannerDot.style.background = '';
+
+      if (state === 'synced' || state === true) {
         dot.className = 'sync-status-dot';
         bannerDot.className = 'sync-status-dot';
-      } else if (isSynced === false) {
-        dot.className = 'sync-status-dot';
-        dot.style.background = '#e07a5f';
-        bannerDot.className = 'sync-status-dot';
-        bannerDot.style.background = '#e07a5f';
+      } else if (state === 'error' || state === false) {
+        dot.className = 'sync-status-dot error';
+        bannerDot.className = 'sync-status-dot error';
       } else {
         dot.className = 'sync-status-dot idle';
         bannerDot.className = 'sync-status-dot idle';
@@ -2341,7 +2798,6 @@
       if (message) bannerText.textContent = message;
     }
 
-    // Hard File Export & Import
     function exportBackupFile() {
       const blob = new Blob([JSON.stringify(mediaItems, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -2360,14 +2816,17 @@
       reader.onload = (e) => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported)) {
-            const { result } = migrateBundledItems(imported);
+          const list = Array.isArray(imported) ? imported : (Array.isArray(imported?.items) ? imported.items : null);
+          if (list) {
+            const { result } = migrateBundledItems(list);
             mediaItems = result;
             saveData(true);
             renderList();
             updateRandomizerPills();
             Sound.completeChime();
             alert('Archive successfully restored!');
+          } else {
+            alert('Invalid backup file format.');
           }
         } catch (err) {
           alert('Invalid backup file.');
@@ -2461,7 +2920,6 @@
         if (soundEnabled) Sound.pop();
       });
 
-      // Tab navigation
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -2472,21 +2930,67 @@
         });
       });
 
-      // Filter titles in grid
       document.getElementById('searchInput').addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderList();
       });
 
-      // UPGRADE 3: Online Live Autocomplete Search Input
+      // TMDB & RAWG API Config Drawer
+      const apiDrawer = document.getElementById('apiConfigDrawer');
+      document.getElementById('toggleApiConfigBtn').addEventListener('click', () => {
+        Sound.pop();
+        document.getElementById('tmdbKeyInput').value = localStorage.getItem(TMDB_KEY_STORAGE) || '';
+        document.getElementById('rawgKeyInput').value = localStorage.getItem(RAWG_KEY_STORAGE) || '';
+        apiDrawer.classList.toggle('open');
+      });
+
+      document.getElementById('saveApiKeysBtn').addEventListener('click', () => {
+        const tmdbVal = document.getElementById('tmdbKeyInput').value.trim();
+        const rawgVal = document.getElementById('rawgKeyInput').value.trim();
+
+        if (tmdbVal) localStorage.setItem(TMDB_KEY_STORAGE, tmdbVal);
+        else localStorage.removeItem(TMDB_KEY_STORAGE);
+
+        if (rawgVal) localStorage.setItem(RAWG_KEY_STORAGE, rawgVal);
+        else localStorage.removeItem(RAWG_KEY_STORAGE);
+
+        updateProviderStatusPills();
+        apiDrawer.classList.remove('open');
+        Sound.completeChime();
+
+        const currentSearch = document.getElementById('onlineSearchInput').value.trim();
+        if (currentSearch.length >= 2) {
+          searchOnlineMedia(currentSearch).then(renderAutocomplete);
+        }
+      });
+
+      document.getElementById('clearApiKeysBtn').addEventListener('click', () => {
+        localStorage.removeItem(TMDB_KEY_STORAGE);
+        localStorage.removeItem(RAWG_KEY_STORAGE);
+        document.getElementById('tmdbKeyInput').value = '';
+        document.getElementById('rawgKeyInput').value = '';
+        updateProviderStatusPills();
+        Sound.uncheck();
+      });
+
+      // Online Live Autocomplete Search Input
       const onlineSearchInput = document.getElementById('onlineSearchInput');
       onlineSearchInput.addEventListener('input', (e) => {
         const query = e.target.value;
         if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
 
+        if (query.trim().length < 2) {
+          document.getElementById('autocompleteDropdown').style.display = 'none';
+          return;
+        }
+
+        const dropdown = document.getElementById('autocompleteDropdown');
+        dropdown.innerHTML = '<div class="autocomplete-status">Searching databases...</div>';
+        dropdown.style.display = 'block';
+
         searchDebounceTimer = setTimeout(async () => {
-          const results = await searchOnlineMedia(query);
-          renderAutocomplete(results);
+          const payload = await searchOnlineMedia(query);
+          renderAutocomplete(payload);
         }, 320);
       });
 
@@ -2497,6 +3001,8 @@
 
       openAddBtn.addEventListener('click', () => {
         Sound.pop();
+        updateProviderStatusPills();
+        apiDrawer.classList.remove('open');
         addModal.classList.add('active');
         document.getElementById('onlineSearchInput').value = '';
         document.getElementById('autocompleteDropdown').style.display = 'none';
@@ -2570,7 +3076,7 @@
         }
       });
 
-      // UPGRADE 5: Sync Modal Handlers
+      // Sync Modal Handlers
       const syncModal = document.getElementById('syncModal');
       const openSyncBtn = document.getElementById('openSyncModalBtn');
       const closeSyncBtn = document.getElementById('closeSyncModalBtn');
@@ -2578,13 +3084,17 @@
       openSyncBtn.addEventListener('click', () => {
         Sound.pop();
         const activeCode = localStorage.getItem(SYNC_CODE_KEY);
-        if (activeCode) {
-          document.getElementById('syncCodeInput').value = activeCode;
-          setSyncStatus(true, `Linked to Vault: ${activeCode}`);
-        }
         const activeGist = localStorage.getItem(GIST_TOKEN_KEY);
+
+        document.getElementById('syncCodeInput').value = activeCode || '';
+        document.getElementById('gistTokenInput').value = activeGist || '';
+
         if (activeGist) {
-          document.getElementById('gistTokenInput').value = activeGist;
+          setSyncStatus('synced', 'GitHub Gist linked');
+        } else if (activeCode) {
+          setSyncStatus('synced', `Cloud Vault linked (${activeCode})`);
+        } else {
+          setSyncStatus('idle', 'Local storage active. Not synced to cloud.');
         }
         syncModal.classList.add('active');
       });
@@ -2594,24 +3104,42 @@
         syncModal.classList.remove('active');
       });
 
+      document.getElementById('btnGistSync').addEventListener('click', () => {
+        const token = document.getElementById('gistTokenInput').value.trim();
+        if (!token) {
+          setSyncStatus('error', 'Please paste a GitHub Personal Access Token first.');
+          return;
+        }
+        localStorage.setItem(GIST_TOKEN_KEY, token);
+        pullFromGist(token, { pushIfLocalNewer: true });
+      });
+
+      document.getElementById('btnGistDisconnect').addEventListener('click', () => {
+        localStorage.removeItem(GIST_TOKEN_KEY);
+        localStorage.removeItem(GIST_ID_KEY);
+        document.getElementById('gistTokenInput').value = '';
+        setSyncStatus('idle', 'GitHub Gist unlinked.');
+        Sound.uncheck();
+      });
+
       document.getElementById('btnConnectSync').addEventListener('click', () => {
         const code = document.getElementById('syncCodeInput').value.trim();
-        if (code) {
-          localStorage.setItem(SYNC_CODE_KEY, code);
-          pullFromCloudVault(code);
+        if (!code) {
+          setSyncStatus('error', 'Paste an existing Vault ID or click Generate Vault ID.');
+          return;
         }
+        pullFromCloudVault(code, { isInitialLink: true });
       });
 
       document.getElementById('btnGenerateSync').addEventListener('click', () => {
         createNewCloudVault();
       });
 
-      document.getElementById('btnGistSync').addEventListener('click', () => {
-        const token = document.getElementById('gistTokenInput').value.trim();
-        if (token) {
-          localStorage.setItem(GIST_TOKEN_KEY, token);
-          pushToGist(token);
-        }
+      document.getElementById('btnVaultDisconnect').addEventListener('click', () => {
+        localStorage.removeItem(SYNC_CODE_KEY);
+        document.getElementById('syncCodeInput').value = '';
+        setSyncStatus('idle', 'Cloud Vault unlinked.');
+        Sound.uncheck();
       });
 
       document.getElementById('btnExportBackup').addEventListener('click', exportBackupFile);
@@ -2656,10 +3184,14 @@
       loadSavedData();
       renderList();
       setupEvents();
+      updateProviderStatusPills();
 
-      // Check and pull cloud sync on startup if configured
+      const activeGist = localStorage.getItem(GIST_TOKEN_KEY);
       const activeCode = localStorage.getItem(SYNC_CODE_KEY);
-      if (activeCode) {
+
+      if (activeGist) {
+        pullFromGist(activeGist, { pushIfLocalNewer: true });
+      } else if (activeCode) {
         pullFromCloudVault(activeCode);
       }
     });
